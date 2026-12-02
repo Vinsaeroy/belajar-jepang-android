@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import id.jepang.belajar.R
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
+import id.jepang.belajar.data.sswFields
 import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
@@ -50,6 +51,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Triple("Tata Bahasa", "100 pola N5–N1", "grammar"),
         Triple("Kuis", "10 soal per level", "quiz"),
         Triple("Ujian", "Simulasi ujian N5–N1", "exam"),
+        Triple("Ujian SSW", "Simulasi ujian SSW 8 bidang", "ssw_exam"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
     )
     // Hanya level yang sudah ada progresnya yang ditampilkan — baris 0/10
@@ -79,6 +81,47 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Spacer(modifier = Modifier.height(12.dp))
         // Kartu streak: SEKARANG BISA DIKETUK — membuka Kuis. Sebelumnya kartu
         // ini tampil seperti tombol tapi tidak merespons ketukan sama sekali.
+        // Kartu Targetku (SSW): selalu terlihat di atas kartu streak.
+        // Belum ada target -> ajak pilih; sudah ada -> tampilkan target,
+        // syarat bahasa (selalu N4 untuk SSW 1), skor terbaik & jumlah ujian.
+        val targetField = sswFields.firstOrNull { it.id == store.sswTargetField() }
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                if (targetField == null) {
+                    Text("Pilih Target SSW-mu", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    SakuraBody("Pilih satu bidang SSW supaya belajar kamu fokus ke bidang itu.")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(onClick = { store.markStudiedToday(); onNavigate("ssw_exam") }) {
+                        Text("Pilih Target")
+                    }
+                } else {
+                    Text("Targetku: SSW ${targetField.nameId}", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    SakuraBody("Syarat bahasa: JLPT N4 / JFT-Basic A2")
+                    val bestSsw = store.bestSswScore(targetField.id)
+                    val countSsw = store.sswCount(targetField.id)
+                    SakuraLabelRow(
+                        "Skor terbaik Ujian SSW",
+                        if (bestSsw > 0) "$bestSsw / ${targetField.questionCount}" else "Belum pernah ujian"
+                    )
+                    SakuraLabelRow("Ujian sudah diambil", "$countSsw x")
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { store.markStudiedToday(); onNavigate("ssw_exam") },
+                            modifier = Modifier.weight(1f)
+                        ) { Text("Latihan Ujian SSW") }
+                        Button(
+                            onClick = { store.markStudiedToday(); onNavigate("quiz") },
+                            modifier = Modifier.weight(1f)
+                        ) { Text("Kuis N4") }
+                    }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
         Card(
             onClick = { onNavigate("quiz") },
             modifier = Modifier.fillMaxWidth(),
