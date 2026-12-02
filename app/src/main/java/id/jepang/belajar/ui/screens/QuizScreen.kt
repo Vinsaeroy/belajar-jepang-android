@@ -2,6 +2,7 @@ package id.jepang.belajar.ui.screens
 
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -195,14 +197,18 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                     Text("Membaca", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary)
                 }
                 if (q.category == QuestionCategory.MENDENGARKAN) {
-                    Button(onClick = {
-                        if (ttsReady) {
+                    // Tombol dimatikan kalau TTS belum siap — sebelumnya
+                    // tombol tampak aktif tapi ketukan diam-diam tidak
+                    // berbuat apa-apa.
+                    Button(
+                        enabled = ttsReady,
+                        onClick = {
                             try {
                                 tts.language = Locale.JAPANESE
                                 tts.speak(q.audioText ?: "", TextToSpeech.QUEUE_FLUSH, null, "listen")
                             } catch (_: Exception) { }
                         }
-                    }) { Text("▶ Putar Audio") }
+                    ) { Text(if (ttsReady) "▶ Putar Audio" else "Audio belum siap") }
                     if (!ttsReady) SakuraCaption("Audio TTS belum siap di perangkat ini.")
                 }
                 Text(q.question, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 8.dp))
@@ -214,7 +220,10 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                         else -> MaterialTheme.colorScheme.surface
                     }
                     Card(
-                        onClick = { if (selected == null) selected = i },
+                        // Pilihan boleh diganti sebelum "Soal Berikutnya":
+                        // sebelumnya, setelah memilih sekali, ketukan pada
+                        // pilihan lain diam-diam tidak merespons.
+                        onClick = { selected = i },
                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                         colors = CardDefaults.cardColors(containerColor = bg)
                     ) {
@@ -242,22 +251,22 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                         Text("Latihan ${level.name} selesai: ${store.practiceCount(level)} sesi.")
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Button(onClick = { startSession() }) { Text(if (mode == "Kuis") "Ulangi Kuis" else "Ulangi Latihan") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        Button(onClick = { startSession() }, modifier = Modifier.weight(1f)) { Text(if (mode == "Kuis") "Ulangi Kuis" else "Ulangi Latihan") }
+                        Button(onClick = onBack, modifier = Modifier.weight(1f)) { Text("Beranda") }
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     SakuraLabel("Pembahasan:")
                 }
                 items(answers) { (q, sel) ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(q.question, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                            SakuraBody("Jawabanmu: ${q.options[sel]}")
-                            SakuraBody("Jawaban benar: ${q.options[q.correctIndex]}")
-                            SakuraBody(q.explanation)
-                        }
+                    // Pembahasan hanya untuk dibaca — baris biasa, bukan Card.
+                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                        Text(q.question, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        SakuraBody("Jawabanmu: ${q.options[sel]}")
+                        SakuraBody("Jawaban benar: ${q.options[q.correctIndex]}")
+                        SakuraBody(q.explanation)
                     }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
                 }
             }
         }

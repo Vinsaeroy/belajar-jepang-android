@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -29,8 +31,7 @@ import androidx.compose.ui.unit.sp
 import id.jepang.belajar.R
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
-import id.jepang.belajar.data.jlptTargets
-import id.jepang.belajar.data.scopeNote
+import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabelRow
@@ -50,48 +51,92 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Triple("Kuis", "10 soal per level", "quiz"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
     )
+    // Hanya level yang sudah ada progresnya yang ditampilkan — baris 0/10
+    // yang kosong disembunyikan, supaya beranda tidak penuh angka nol.
+    val levelsWithBest = JlptLevel.values().filter { store.bestScore(it) > 0 }
+    val levelsWithPractice = JlptLevel.values().filter { store.practiceCount(it) > 0 }
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Image(
-            painter = painterResource(id = R.drawable.logo),
-            contentDescription = "Logo Bisa Ke Jepang",
-            modifier = Modifier.size(72.dp)
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text("Bisa Ke Jepang", fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
-        SakuraPetalRow()
-        Spacer(modifier = Modifier.height(12.dp))
-        Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Streak belajar: $streak hari", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                Text("Total kuis selesai: $totalQuizzes")
-                SakuraBody("Ketuk menu di bawah untuk mulai belajar hari ini.")
+        // Header: logo + judul di tengah, dengan bunga sakura — bukan teks polos.
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            SakuraPetalRow()
+            Image(
+                painter = painterResource(id = R.drawable.logo),
+                contentDescription = "Logo Bisa Ke Jepang",
+                modifier = Modifier.size(96.dp)
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("Bisa Ke Jepang", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(
+                onClick = { store.markStudiedToday(); onNavigate("kana") },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Mulai Belajar Hari Ini  ›", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
-        SakuraSectionTitle("Progres kuis per level (skor terbaik / 10)")
-        for (level in JlptLevel.values()) {
-            val best = store.bestScore(level)
-            SakuraLabelRow(level.name, "$best / 10")
-            LinearProgressIndicator(
-                progress = { best / 10f },
-                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.primaryContainer
-            )
-        }
-        SakuraSectionTitle("Riwayat latihan per level")
-        for (level in JlptLevel.values()) {
-            val count = store.practiceCount(level)
-            val total = store.practiceTotalAnswered(level)
-            SakuraCaption("${level.name}: $count sesi latihan • $total soal dijawab")
+        // Kartu streak: SEKARANG BISA DIKETUK — membuka Kuis. Sebelumnya kartu
+        // ini tampil seperti tombol tapi tidak merespons ketukan sama sekali.
+        Card(
+            onClick = { onNavigate("quiz") },
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SakuraBlossom(modifier = Modifier.size(40.dp))
+                Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+                    if (streak > 0 || totalQuizzes > 0) {
+                        Text("Streak belajar: $streak hari", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text("Total kuis selesai: $totalQuizzes")
+                    } else {
+                        Text("Belum ada streak — mulai hari ini!", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text("Ketuk kartu ini untuk mulai kuis pertama kamu.")
+                    }
+                    SakuraBody("Ketuk untuk membuka Kuis  ›")
+                }
+            }
         }
         Spacer(modifier = Modifier.height(12.dp))
-        // Menu as plain rows inside the scrollable column. The previous
-        // LazyVerticalGrid with weight(1f) collapsed to zero height because
-        // the fixed content above it already filled the screen, so the
-        // Kana / Kosakata / Kanji / Tata Bahasa / Kuis / Flashcard cards
-        // were invisible and untappable.
+        // Progres kuis: hanya level yang sudah dimainkan. Kalau belum ada
+        // satupun, bagian ini disembunyikan (bukan 5 baris 0/10).
+        if (levelsWithBest.isNotEmpty()) {
+            SakuraSectionTitle("Progres kuis per level (skor terbaik / 10)")
+            for (level in levelsWithBest) {
+                val best = store.bestScore(level)
+                Card(
+                    onClick = { onNavigate("quiz") },
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        SakuraLabelRow(level.name, "$best / 10")
+                        LinearProgressIndicator(
+                            progress = { best / 10f },
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                            color = MaterialTheme.colorScheme.primary,
+                            trackColor = MaterialTheme.colorScheme.primaryContainer
+                        )
+                        SakuraCaption("Ketuk untuk lanjut kuis ${level.name}  ›")
+                    }
+                }
+            }
+        }
+        // Riwayat latihan: hanya level yang sudah ada sesinya. Kalau belum
+        // ada, bagian ini disembunyikan (bukan 5 baris "0 sesi • 0 soal").
+        if (levelsWithPractice.isNotEmpty()) {
+            SakuraSectionTitle("Riwayat latihan per level")
+            for (level in levelsWithPractice) {
+                val count = store.practiceCount(level)
+                val total = store.practiceTotalAnswered(level)
+                SakuraCaption("${level.name}: $count sesi latihan • $total soal dijawab")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+        SakuraSectionTitle("Belajar")
         for (row in menu.chunked(2)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for ((title, desc, route) in row) {
@@ -101,9 +146,16 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.primary)
-                            SakuraCaption(desc)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            SakuraBlossom(modifier = Modifier.size(28.dp))
+                            Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+                                Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.primary)
+                                SakuraCaption(desc)
+                            }
+                            Text("›", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 }
@@ -113,18 +165,16 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                SakuraSectionTitle("Tentang isi aplikasi")
-                SakuraBody(scopeNote)
-                Spacer(modifier = Modifier.height(6.dp))
-                for (level in JlptLevel.values()) {
-                    SakuraCaption(jlptTargets[level] ?: "")
-                }
-            }
-        }
+        // Kartu "Tentang isi aplikasi" + daftar target JLPT (N1 ~10.000 kata
+        // dst.) DIHAPUS: itu disclaimer, bukan materi belajar, dan kartunya
+        // tampil seperti tombol tapi tidak bisa diketuk.
+        SakuraPetalRow()
+        Text(
+            "Selamat belajar! Sedikit demi sedikit, setiap hari.",
+            fontSize = 14.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }

@@ -51,6 +51,7 @@ import id.jepang.belajar.data.specialKanaList
 import id.jepang.belajar.data.youonRowLabels
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
+import id.jepang.belajar.ui.theme.SakuraInfoRow
 import id.jepang.belajar.ui.theme.SakuraLabel
 import id.jepang.belajar.ui.theme.SakuraPetalRow
 import id.jepang.belajar.ui.theme.SakuraSectionTitle
@@ -183,42 +184,32 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
             SakuraSectionTitle("Kana Khusus")
             SakuraCaption("Bukan bagian tabel gojuuon — ditampilkan terpisah agar tidak menyesatkan.")
             for (special in specialKanaList) {
-                Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text("${special.kana} — ${special.name}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        SakuraBody(special.explanation)
-                        SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
-                        Button(onClick = {
-                            if (ttsReady) {
-                                try {
-                                    tts.language = Locale.JAPANESE
-                                    tts.speak(special.speakText, TextToSpeech.QUEUE_FLUSH, null, "special")
-                                } catch (_: Exception) { }
-                            }
-                        }) { Text("Dengarkan contoh") }
-                    }
+                // Bukan Card: bagian ini hanya teks penjelasan, jadi tidak
+                // boleh tampil seperti tombol. Tombolnya yang asli — dan
+                // tombol itu dimatikan (abu-abu) kalau TTS belum siap,
+                // supaya ketukan tidak diam-diam tidak berbuat apa-apa.
+                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Text("${special.kana} — ${special.name}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    SakuraBody(special.explanation)
+                    SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Button(
+                        enabled = ttsReady,
+                        onClick = {
+                            try {
+                                tts.language = Locale.JAPANESE
+                                tts.speak(special.speakText, TextToSpeech.QUEUE_FLUSH, null, "special")
+                            } catch (_: Exception) { }
+                        }
+                    ) { Text(if (ttsReady) "Dengarkan contoh" else "Audio belum siap") }
                 }
             }
             SakuraSectionTitle("Huruf yang Mirip")
             SakuraCaption("Huruf-huruf ini sering tertukar — perhatikan goresan dan bunyinya, jangan hafal bentuknya saja.")
-            Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text("シ (shi) vs ツ (tsu)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    SakuraBody("Perhatikan arah goresan — シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.")
-                }
-            }
-            Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text("ソ (so) vs ン (n)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    SakuraBody("ソ punya dua goresan, ン hanya satu goresan.")
-                }
-            }
-            Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text("Yang sering tertukar pemula", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    SakuraBody("さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.")
-                }
-            }
+            // Bukan Card: ini hanya teks panduan, bukan tombol.
+            SakuraInfoRow("シ (shi) vs ツ (tsu) — perhatikan arah goresan: シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.")
+            SakuraInfoRow("ソ (so) vs ン (n) — ソ punya dua goresan, ン hanya satu goresan.")
+            SakuraInfoRow("Yang sering tertukar pemula — さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.")
             Spacer(modifier = Modifier.height(20.dp))
         }
     }

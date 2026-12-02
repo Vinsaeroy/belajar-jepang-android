@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -35,6 +36,7 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.hiraganaBasic
 import id.jepang.belajar.data.vocabForLevel
+import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
 import id.jepang.belajar.ui.theme.SakuraPetalRow
@@ -91,6 +93,8 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             ) {
                 Column(modifier = Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    SakuraBlossom(modifier = Modifier.size(28.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     if (mode == "Kana") {
                         val k = kanaDeck[safeIndex]
                         if (!flipped) {
@@ -120,7 +124,9 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 Button(onClick = { index = if (safeIndex + 1 < total) safeIndex + 1 else 0; flipped = false; store.markStudiedToday() }, modifier = Modifier.weight(1f)) { Text("Berikutnya") }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { index = (0 until total).random(); flipped = false }) { Text("Acak") }
+            Button(onClick = { index = (0 until total).random(); flipped = false }, modifier = Modifier.fillMaxWidth()) { Text("Acak") }
+            Spacer(modifier = Modifier.height(8.dp))
+            SakuraPetalRow()
         }
     }
 }
