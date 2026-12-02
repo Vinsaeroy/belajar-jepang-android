@@ -49,6 +49,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Triple("Kanji", "100+ kanji inti N5–N1", "kanji"),
         Triple("Tata Bahasa", "50 pola N5–N1", "grammar"),
         Triple("Kuis", "10 soal per level", "quiz"),
+        Triple("Ujian", "Simulasi ujian N5–N1", "exam"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
     )
     // Hanya level yang sudah ada progresnya yang ditampilkan — baris 0/10
