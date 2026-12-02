@@ -3,7 +3,9 @@
 
     <application
         android:allowBackup="true"
-        android:label="Belajar Jepang"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Bisa Ke Jepang"
         android:supportsRtl="true"
         android:theme="@style/Theme.BelajarJepang">
         <activity
