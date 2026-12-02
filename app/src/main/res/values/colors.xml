@@ -4,11 +4,9 @@
     <color name="red_dark">#8F0022</color>
     <color name="cream">#FFF8F0</color>
     <color name="ic_launcher_background">#212121</color>
+    <color name="sakura_pink">#E85A8A</color>
+    <color name="sakura_deep">#C7437A</color>
+    <color name="sakura_light">#F9C6D8</color>
+    <color name="sakura_background">#FFF5F7</color>
+    <color name="sakura_blush">#FBDCE9</color>
 </resources>
-
-
-
-
-
-
-
