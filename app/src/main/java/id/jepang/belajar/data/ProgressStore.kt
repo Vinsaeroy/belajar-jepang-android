@@ -1,0 +1,83 @@
+package id.jepang.belajar.data
+
+import android.content.Context
+import android.content.SharedPreferences
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+class ProgressStore(context: Context) {
+    private val prefs: SharedPreferences =
+        context.getSharedPreferences("belajar_jepang_prefs", Context.MODE_PRIVATE)
+
+    fun bestScore(level: JlptLevel): Int = prefs.getInt("best_${level.name}", 0)
+
+    fun saveBestScore(level: JlptLevel, score: Int) {
+        if (score > bestScore(level)) {
+            prefs.edit().putInt("best_${level.name}", score).apply()
+        }
+    }
+
+    fun streak(): Int = prefs.getInt("streak", 0)
+
+    fun lastStudyDate(): String = prefs.getString("last_study_date", "") ?: ""
+
+    private fun dateString(daysAgo: Int = 0): String {
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.DAY_OF_YEAR, -daysAgo)
+        return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(cal.time)
+    }
+
+    /** Panggil saat pengguna belajar hari ini. Menghitung streak beruntun. */
+    fun markStudiedToday() {
+        val today = dateString(0)
+        val last = lastStudyDate()
+        if (last == today) return
+        val yesterday = dateString(1)
+        val newStreak = if (last == yesterday) streak() + 1 else 1
+        prefs.edit()
+            .putString("last_study_date", today)
+            .putInt("streak", newStreak)
+            .apply()
+    }
+
+    fun totalQuizzes(): Int = prefs.getInt("total_quizzes", 0)
+
+    fun incrementQuizzes() {
+        prefs.edit().putInt("total_quizzes", totalQuizzes() + 1).apply()
+        markStudiedToday()
+    }
+
+    fun learnedKana(): Set<String> =
+        prefs.getStringSet("learned_kana", emptySet()) ?: emptySet()
+
+    fun toggleKana(kana: String) {
+        val set = learnedKana().toMutableSet()
+        if (set.contains(kana)) set.remove(kana) else set.add(kana)
+        prefs.edit().putStringSet("learned_kana", set).apply()
+        markStudiedToday()
+    }
+
+    fun isKanaLearned(kana: String): Boolean = learnedKana().contains(kana)
+
+    // --- Riwayat latihan (mode Latihan, per level & kategori) ---
+    fun practiceCount(level: JlptLevel): Int = prefs.getInt("practice_count_${level.name}", 0)
+
+    fun practiceBest(level: JlptLevel, category: QuestionCategory): Int =
+        prefs.getInt("practice_best_${level.name}_${category.name}", 0)
+
+    fun practiceTotalAnswered(level: JlptLevel): Int =
+        prefs.getInt("practice_total_${level.name}", 0)
+
+    fun savePracticeResult(level: JlptLevel, category: QuestionCategory, score: Int, total: Int) {
+        val bestKey = "practice_best_${level.name}_${category.name}"
+        if (score > prefs.getInt(bestKey, 0)) {
+            prefs.edit().putInt(bestKey, score).apply()
+        }
+        prefs.edit()
+            .putInt("practice_count_${level.name}", practiceCount(level) + 1)
+            .putInt("practice_total_${level.name}", practiceTotalAnswered(level) + total)
+            .apply()
+        markStudiedToday()
+    }
+}
