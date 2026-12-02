@@ -45,9 +45,9 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
     val totalQuizzes = remember { store.totalQuizzes() }
     val menu = listOf(
         Triple("Kana", "Hiragana & Katakana", "kana"),
-        Triple("Kosakata", "200 kata inti N5–N1", "vocab"),
-        Triple("Kanji", "100+ kanji inti N5–N1", "kanji"),
-        Triple("Tata Bahasa", "50 pola N5–N1", "grammar"),
+        Triple("Kosakata", "400 kata inti N5–N1", "vocab"),
+        Triple("Kanji", "200 kanji inti N5–N1", "kanji"),
+        Triple("Tata Bahasa", "100 pola N5–N1", "grammar"),
         Triple("Kuis", "10 soal per level", "quiz"),
         Triple("Ujian", "Simulasi ujian N5–N1", "exam"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
