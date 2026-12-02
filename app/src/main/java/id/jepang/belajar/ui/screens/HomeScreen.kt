@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,7 +40,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Triple("Kuis", "10 soal per level", "quiz"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
     )
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text("Belajar Bahasa Jepang", fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(12.dp))
@@ -71,15 +70,26 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
             Text("${level.name}: $count sesi latihan • $total soal dijawab", fontSize = 13.sp)
         }
         Spacer(modifier = Modifier.height(12.dp))
-        LazyVerticalGrid(columns = GridCells.Fixed(2), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
-            items(menu) { (title, desc, route) ->
-                Card(onClick = { store.markStudiedToday(); onNavigate(route) }, modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                        Text(desc, fontSize = 13.sp)
+        // Menu as plain rows inside the scrollable column. The previous
+        // LazyVerticalGrid with weight(1f) collapsed to zero height because
+        // the fixed content above it already filled the screen, so the
+        // Kana / Kosakata / Kanji / Tata Bahasa / Kuis / Flashcard cards
+        // were invisible and untappable.
+        for (row in menu.chunked(2)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for ((title, desc, route) in row) {
+                    Card(onClick = { store.markStudiedToday(); onNavigate(route) }, modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                            Text(desc, fontSize = 13.sp)
+                        }
                     }
                 }
+                if (row.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
             }
+            Spacer(modifier = Modifier.height(8.dp))
         }
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(12.dp)) {
