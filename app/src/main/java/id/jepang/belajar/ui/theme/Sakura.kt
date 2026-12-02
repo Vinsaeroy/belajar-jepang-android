@@ -63,12 +63,31 @@ fun SakuraBlossom(
 /** Judul bagian (section): 18sp, tebal, dengan jarak vertikal yang konsisten. */
 @Composable
 fun SakuraSectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
-        modifier = modifier.padding(vertical = 8.dp)
-    )
+    // Bunga kecil di depan judul — judul bagian jadi hiasan, bukan teks polos.
+    Row(
+        modifier = modifier.padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        SakuraBlossom(modifier = Modifier.size(18.dp), petalColor = SakuraPink)
+        Text(text, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    }
+}
+
+/**
+ * Baris info biasa (bukan kartu / bukan tombol): bunga kecil + teks.
+ * Dipakai untuk penjelasan yang tidak boleh terlihat seperti tombol.
+ */
+@Composable
+fun SakuraInfoRow(text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = androidx.compose.ui.Alignment.Top
+    ) {
+        SakuraBlossom(modifier = Modifier.size(16.dp).padding(top = 2.dp), petalColor = SakuraLight)
+        Text(text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+    }
 }
 
 /** Label kecil yang menonjol (mis. "Kategori latihan:", "Pembahasan:"): 15sp, tebal. */
