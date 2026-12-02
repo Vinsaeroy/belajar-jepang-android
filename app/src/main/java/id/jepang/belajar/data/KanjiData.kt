@@ -38,7 +38,27 @@ val kanjiN5 = listOf(
     Kanji("大", "besar", "ダイ・タイ", "おお", "大きい", "おおきい", "besar"),
     Kanji("小", "kecil", "ショウ", "ちい", "小さい", "ちいさい", "kecil"),
     Kanji("中", "tengah / dalam", "チュウ", "なか", "中国", "ちゅうごく", "Tiongkok"),
-    Kanji("上", "atas", "ジョウ", "うえ", "上手", "じょうず", "pintar")
+    Kanji("上", "atas", "ジョウ", "うえ", "上手", "じょうず", "pintar"),
+    Kanji("一", "satu", "イチ・イツ", "ひと", "一つ", "ひとつ", "satu"),
+    Kanji("二", "dua", "ニ", "ふた", "二つ", "ふたつ", "dua"),
+    Kanji("三", "tiga", "サン", "み", "三つ", "みっつ", "tiga"),
+    Kanji("四", "empat", "シ", "よ", "四つ", "よっつ", "empat"),
+    Kanji("五", "lima", "ゴ", "いつ", "五つ", "いつつ", "lima"),
+    Kanji("六", "enam", "ロク", "む", "六つ", "むっつ", "enam"),
+    Kanji("七", "tujuh", "シチ", "なな", "七つ", "ななつ", "tujuh"),
+    Kanji("八", "delapan", "ハチ", "や", "八つ", "やっつ", "delapan"),
+    Kanji("九", "sembilan", "キュウ・ク", "ここの", "九つ", "ここのつ", "sembilan"),
+    Kanji("十", "sepuluh", "ジュウ・ジッ", "とお", "十日", "とおか", "tanggal sepuluh"),
+    Kanji("百", "seratus", "ヒャク", "-", "百円", "ひゃくえん", "seratus yen"),
+    Kanji("千", "seribu", "セン", "-", "千円", "せんえん", "seribu yen"),
+    Kanji("万", "sepuluh ribu", "マン・バン", "-", "一万円", "いちまんえん", "sepuluh ribu yen"),
+    Kanji("円", "yen", "エン", "-", "円", "えん", "yen"),
+    Kanji("年", "tahun", "ネン", "とし", "今年", "ことし", "tahun ini"),
+    Kanji("前", "depan / sebelum", "ゼン", "まえ", "前", "まえ", "depan"),
+    Kanji("後", "belakang / sesudah", "ゴ・コウ", "うしろ・あと", "後ろ", "うしろ", "belakang"),
+    Kanji("左", "kiri", "サ", "ひだり", "左", "ひだり", "kiri"),
+    Kanji("右", "kanan", "ユウ・ウ", "みぎ", "右", "みぎ", "kanan"),
+    Kanji("下", "bawah", "カ・ゲ", "した・さ", "下", "した", "bawah")
 )
 
 val kanjiN4 = listOf(
@@ -61,7 +81,27 @@ val kanjiN4 = listOf(
     Kanji("書", "menulis", "ショ", "か", "書く", "かく", "menulis"),
     Kanji("時", "waktu", "ジ", "とき", "時間", "じかん", "waktu"),
     Kanji("間", "antara", "カン・ケン", "あいだ", "時間", "じかん", "waktu"),
-    Kanji("今", "sekarang", "コン・キン", "いま", "今", "いま", "sekarang")
+    Kanji("今", "sekarang", "コン・キン", "いま", "今", "いま", "sekarang"),
+    Kanji("家", "rumah", "カ・ケ", "いえ・や", "家族", "かぞく", "keluarga"),
+    Kanji("族", "keluarga / suku", "ゾク", "-", "家族", "かぞく", "keluarga"),
+    Kanji("友", "teman", "ユウ", "とも", "友達", "ともだち", "teman"),
+    Kanji("達", "teman (jamak)", "タツ・ダチ", "-", "友達", "ともだち", "teman"),
+    Kanji("父", "ayah", "フ", "ちち", "父", "ちち", "ayah"),
+    Kanji("母", "ibu", "ボ", "はは", "母", "はは", "ibu"),
+    Kanji("子", "anak", "シ・ス", "こ", "子ども", "こども", "anak"),
+    Kanji("女", "perempuan", "ジョ・ニョ", "おんな", "女の子", "おんなのこ", "anak perempuan"),
+    Kanji("男", "laki-laki", "ダン・ナン", "おとこ", "男の子", "おとこのこ", "anak laki-laki"),
+    Kanji("学", "belajar", "ガク", "まな", "学校", "がっこう", "sekolah"),
+    Kanji("校", "sekolah", "コウ", "-", "学校", "がっこう", "sekolah"),
+    Kanji("生", "hidup / lahir", "セイ・ショウ", "い・う", "学生", "がくせい", "pelajar"),
+    Kanji("先", "terdahulu / depan", "セン", "さき", "先生", "せんせい", "guru"),
+    Kanji("毎", "setiap", "マイ", "-", "毎日", "まいにち", "setiap hari"),
+    Kanji("午", "siang", "ゴ", "-", "午前", "ごぜん", "pagi (AM)"),
+    Kanji("週", "minggu", "シュウ", "-", "今週", "こんしゅう", "minggu ini"),
+    Kanji("語", "bahasa", "ゴ", "かた", "日本語", "にほんご", "bahasa Jepang"),
+    Kanji("国", "negara", "コク", "くに", "外国", "がいこく", "luar negeri"),
+    Kanji("外", "luar", "ガイ・ゲ", "そと・はず", "外国", "がいこく", "luar negeri"),
+    Kanji("天", "langit / cuaca", "テン", "あま・あめ", "天気", "てんき", "cuaca")
 )
 
 val kanjiN3 = listOf(
@@ -84,7 +124,27 @@ val kanjiN3 = listOf(
     Kanji("力", "kekuatan", "リョク・リキ", "ちから", "努力", "どりょく", "usaha"),
     Kanji("成", "menjadi / berhasil", "セイ・ジョウ", "な", "成功", "せいこう", "keberhasilan"),
     Kanji("功", "prestasi", "コウ・ク", "-", "成功", "せいこう", "keberhasilan"),
-    Kanji("失", "kehilangan / gagal", "シツ", "うしな", "失敗", "しっぱい", "kegagalan")
+    Kanji("失", "kehilangan / gagal", "シツ", "うしな", "失敗", "しっぱい", "kegagalan"),
+    Kanji("始", "memulai", "シ", "はじ", "始める", "はじめる", "memulai"),
+    Kanji("終", "berakhir", "シュウ", "お", "終わる", "おわる", "berakhir"),
+    Kanji("使", "memakai", "シ", "つか", "使う", "つかう", "memakai"),
+    Kanji("働", "bekerja", "ドウ", "はたら", "働く", "はたらく", "bekerja"),
+    Kanji("住", "tinggal", "ジュウ", "す", "住む", "すむ", "tinggal"),
+    Kanji("思", "berpikir", "シ", "おも", "思う", "おもう", "berpikir"),
+    Kanji("知", "mengetahui", "チ", "し", "知る", "しる", "mengetahui"),
+    Kanji("勉", "rajin belajar", "ベン", "-", "勉強", "べんきょう", "belajar"),
+    Kanji("強", "kuat", "キョウ・ゴウ", "つよ", "勉強", "べんきょう", "belajar"),
+    Kanji("弱", "lemah", "ジャク", "よわ", "弱い", "よわい", "lemah"),
+    Kanji("明", "terang", "メイ・ミョウ", "あ・あか", "明日", "あした", "besok"),
+    Kanji("暗", "gelap", "アン", "くら", "暗い", "くらい", "gelap"),
+    Kanji("新", "baru", "シン", "あたら", "新しい", "あたらしい", "baru"),
+    Kanji("古", "lama / tua", "コ", "ふる", "古い", "ふるい", "tua / lama"),
+    Kanji("高", "tinggi", "コウ", "たか", "高い", "たかい", "tinggi"),
+    Kanji("安", "murah / aman", "アン", "やす", "安い", "やすい", "murah"),
+    Kanji("長", "panjang", "チョウ", "なが", "長い", "ながい", "panjang"),
+    Kanji("短", "pendek", "タン", "みじか", "短い", "みじかい", "pendek"),
+    Kanji("早", "cepat / awal", "ソウ", "はや", "早い", "はやい", "cepat / awal"),
+    Kanji("遅", "lambat", "チ", "おそ", "遅い", "おそい", "lambat")
 )
 
 val kanjiN2 = listOf(
@@ -107,7 +167,27 @@ val kanjiN2 = listOf(
     Kanji("法", "hukum", "ホウ", "-", "法律", "ほうりつ", "hukum"),
     Kanji("律", "aturan", "リツ", "-", "法律", "ほうりつ", "hukum"),
     Kanji("経", "ekonomi / melalui", "ケイ", "へ", "経済", "けいざい", "ekonomi"),
-    Kanji("済", "selesai / ekonomi", "サイ・セイ", "す", "経済", "けいざい", "ekonomi")
+    Kanji("済", "selesai / ekonomi", "サイ・セイ", "す", "経済", "けいざい", "ekonomi"),
+    Kanji("状", "keadaan", "ジョウ", "-", "状況", "じょうきょう", "situasi"),
+    Kanji("況", "keadaan", "キョウ", "-", "状況", "じょうきょう", "situasi"),
+    Kanji("応", "menanggapi", "オウ", "こた", "対応", "たいおう", "menanggapi"),
+    Kanji("許", "mengizinkan", "キョ", "ゆる", "許可", "きょか", "izin"),
+    Kanji("可", "dapat / boleh", "カ", "-", "許可", "きょか", "izin"),
+    Kanji("困", "kesulitan", "コン", "こま", "困る", "こまる", "kesulitan"),
+    Kanji("忙", "sibuk", "ボウ", "いそが", "忙しい", "いそがしい", "sibuk"),
+    Kanji("都", "ibu kota / kota", "ト・ツ", "みやこ", "東京", "とうきょう", "Tokyo"),
+    Kanji("道", "jalan", "ドウ", "みち", "道", "みち", "jalan"),
+    Kanji("場", "tempat", "ジョウ", "ば", "場所", "ばしょ", "tempat"),
+    Kanji("所", "tempat", "ショ", "ところ", "場所", "ばしょ", "tempat"),
+    Kanji("直", "langsung / memperbaiki", "チョク・ジキ", "なお・ただ", "直接", "ちょくせつ", "langsung"),
+    Kanji("接", "menyentuh / berhubungan", "セツ", "つ", "直接", "ちょくせつ", "langsung"),
+    Kanji("続", "berlanjut", "ゾク", "つづ", "続く", "つづく", "berlanjut"),
+    Kanji("取", "mengambil", "シュ", "と", "取る", "とる", "mengambil"),
+    Kanji("選", "memilih", "セン", "えら", "選ぶ", "えらぶ", "memilih"),
+    Kanji("残", "tersisa", "ザン", "のこ", "残る", "のこる", "tersisa"),
+    Kanji("増", "bertambah", "ゾウ", "ふ", "増える", "ふえる", "bertambah"),
+    Kanji("減", "berkurang", "ゲン", "へ", "減る", "へる", "berkurang"),
+    Kanji("比", "membandingkan", "ヒ", "くら", "比較", "ひかく", "perbandingan")
 )
 
 val kanjiN1 = listOf(
@@ -130,5 +210,25 @@ val kanjiN1 = listOf(
     Kanji("矛", "tombak", "ム・ボウ", "ほこ", "矛盾", "むじゅん", "kontradiksi"),
     Kanji("盾", "perisai", "ジュン", "たて", "矛盾", "むじゅん", "kontradiksi"),
     Kanji("偏", "condong / berat sebelah", "ヘン", "かたよ", "偏見", "へんけん", "prasangka"),
-    Kanji("見", "melihat", "ケン", "み", "偏見", "へんけん", "prasangka")
+    Kanji("見", "melihat", "ケン", "み", "偏見", "へんけん", "prasangka"),
+    Kanji("哲", "filsafat", "テツ", "-", "哲学", "てつがく", "filsafat"),
+    Kanji("唯", "hanya / semata", "ユイ・イ", "ただ", "唯一", "ゆいいつ", "satu-satunya"),
+    Kanji("尊", "menghormati", "ソン", "たっと・とうと", "尊敬", "そんけい", "hormat"),
+    Kanji("敬", "hormat", "ケイ", "うやま", "尊敬", "そんけい", "hormat"),
+    Kanji("戒", "peringatan", "カイ", "いまし", "警戒", "けいかい", "kewaspadaan"),
+    Kanji("警", "waspada / polisi", "ケイ", "-", "警戒", "けいかい", "kewaspadaan"),
+    Kanji("厳", "ketat", "ゲン・ゴン", "きび", "厳しい", "きびしい", "ketat"),
+    Kanji("密", "rapat / rahasia", "ミツ", "-", "秘密", "ひみつ", "rahasia"),
+    Kanji("秘", "rahasia", "ヒ", "ひ", "秘密", "ひみつ", "rahasia"),
+    Kanji("批", "mengkritik", "ヒ", "-", "批判", "ひはん", "kritik"),
+    Kanji("判", "menilai / memutuskan", "ハン・バン", "-", "批判", "ひはん", "kritik"),
+    Kanji("訴", "menuntut / mengadu", "ソ", "うった", "訴える", "うったえる", "menuntut / mengadu"),
+    Kanji("訟", "gugatan", "ショウ", "-", "訴訟", "そしょう", "gugatan"),
+    Kanji("憶", "mengingat", "オク", "-", "記憶", "きおく", "ingatan"),
+    Kanji("記", "mencatat", "キ", "しる", "記憶", "きおく", "ingatan"),
+    Kanji("遺", "meninggalkan / warisan", "イ・ユイ", "のこ", "遺産", "いさん", "warisan"),
+    Kanji("産", "melahirkan / menghasilkan", "サン", "う", "遺産", "いさん", "warisan"),
+    Kanji("隠", "bersembunyi", "イン", "かく", "隠れる", "かくれる", "bersembunyi"),
+    Kanji("影", "bayangan", "エイ", "かげ", "影", "かげ", "bayangan"),
+    Kanji("響", "bergema / berpengaruh", "キョウ", "ひび", "影響", "えいきょう", "pengaruh")
 )
