@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import id.jepang.belajar.data.ProgressStore
+import id.jepang.belajar.ui.screens.ExamScreen
 import id.jepang.belajar.ui.screens.FlashcardScreen
 import id.jepang.belajar.ui.screens.GrammarScreen
 import id.jepang.belajar.ui.screens.HomeScreen
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
                         composable("kanji") { KanjiScreen(onBack = { nav.popBackStack() }) }
                         composable("grammar") { GrammarScreen(onBack = { nav.popBackStack() }) }
                         composable("quiz") { QuizScreen(store = store, onBack = { nav.popBackStack() }) }
+                        composable("exam") { ExamScreen(store = store, onBack = { nav.popBackStack() }) }
                         composable("flashcards") { FlashcardScreen(store = store, onBack = { nav.popBackStack() }) }
                     }
                 }
