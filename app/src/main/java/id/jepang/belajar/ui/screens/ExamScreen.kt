@@ -302,9 +302,19 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                             Text(opt, modifier = Modifier.padding(14.dp), fontSize = 16.sp)
                         }
                     }
-                    // Di ujian asli, jawaban tidak dibocorkan per soal. Karena
-                    // ini simulasi belajar, penjelasan hanya muncul di hasil
-                    // akhir — selama ujian, yang tampil hanya pilihan jawaban.
+                    // Feedback langsung: ini aplikasi belajar, jadi benar/salah
+                    // ditampilkan jelas setelah memilih jawaban, beserta penjelasannya.
+                    selected?.let { sel ->
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            if (sel == q.correctIndex) "✓ Benar!"
+                            else "✗ Salah. Jawaban benar: ${q.options[q.correctIndex]}",
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (sel == q.correctIndex) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                        )
+                        SakuraBody(q.explanation)
+                    }
                     Spacer(modifier = Modifier.height(12.dp))
                     Button(
                         onClick = { answerCurrent() },
@@ -379,6 +389,20 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    when {
+                                        sel < 0 -> "Tidak dijawab"
+                                        sel == answeredQ.correctIndex -> "✓ Benar"
+                                        else -> "✗ Salah"
+                                    },
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = when {
+                                        sel < 0 -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        sel == answeredQ.correctIndex -> MaterialTheme.colorScheme.primary
+                                        else -> MaterialTheme.colorScheme.error
+                                    }
+                                )
                                 Text(answeredQ.question, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                                 SakuraBody(
                                     if (sel < 0) "Tidak dijawab. Jawaban benar: ${answeredQ.options[answeredQ.correctIndex]}"
