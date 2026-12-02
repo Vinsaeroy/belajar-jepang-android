@@ -3,6 +3,7 @@ package id.jepang.belajar
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -19,6 +20,7 @@ import id.jepang.belajar.ui.screens.KanjiScreen
 import id.jepang.belajar.ui.screens.QuizScreen
 import id.jepang.belajar.ui.screens.VocabScreen
 import id.jepang.belajar.ui.theme.BelajarJepangTheme
+import id.jepang.belajar.ui.theme.SakuraFallingPetals
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,15 +30,26 @@ class MainActivity : ComponentActivity() {
             BelajarJepangTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val nav = rememberNavController()
-                    NavHost(navController = nav, startDestination = "home") {
-                        composable("home") { HomeScreen(store = store, onNavigate = { nav.navigate(it) }) }
-                        composable("kana") { KanaScreen(store = store, onBack = { nav.popBackStack() }) }
-                        composable("vocab") { VocabScreen(onBack = { nav.popBackStack() }) }
-                        composable("kanji") { KanjiScreen(onBack = { nav.popBackStack() }) }
-                        composable("grammar") { GrammarScreen(onBack = { nav.popBackStack() }) }
-                        composable("quiz") { QuizScreen(store = store, onBack = { nav.popBackStack() }) }
-                        composable("exam") { ExamScreen(store = store, onBack = { nav.popBackStack() }) }
-                        composable("flashcards") { FlashcardScreen(store = store, onBack = { nav.popBackStack() }) }
+                    // Kelopak sakura jatuh HANYA sebagai latar belakang:
+                    // digambar pertama (paling bawah) di dalam Box ini, di
+                    // belakang NavHost — tidak pernah menutupi teks, kartu,
+                    // atau tombol, dan tidak menangkap sentuhan.
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        SakuraFallingPetals()
+                        NavHost(
+                            navController = nav,
+                            startDestination = "home",
+                            modifier = Modifier.fillMaxSize()
+                        ) {
+                            composable("home") { HomeScreen(store = store, onNavigate = { nav.navigate(it) }) }
+                            composable("kana") { KanaScreen(store = store, onBack = { nav.popBackStack() }) }
+                            composable("vocab") { VocabScreen(onBack = { nav.popBackStack() }) }
+                            composable("kanji") { KanjiScreen(onBack = { nav.popBackStack() }) }
+                            composable("grammar") { GrammarScreen(onBack = { nav.popBackStack() }) }
+                            composable("quiz") { QuizScreen(store = store, onBack = { nav.popBackStack() }) }
+                            composable("exam") { ExamScreen(store = store, onBack = { nav.popBackStack() }) }
+                            composable("flashcards") { FlashcardScreen(store = store, onBack = { nav.popBackStack() }) }
+                        }
                     }
                 }
             }
