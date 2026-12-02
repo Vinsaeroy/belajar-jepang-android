@@ -48,6 +48,22 @@ class ProgressStore(context: Context) {
         markStudiedToday()
     }
 
+    // --- Skor ujian (mode Ujian / simulasi JLPT, skala 0-180) ---
+    fun bestExamScore(level: JlptLevel): Int = prefs.getInt("exam_best_${level.name}", 0)
+
+    fun saveBestExamScore(level: JlptLevel, score: Int) {
+        if (score > bestExamScore(level)) {
+            prefs.edit().putInt("exam_best_${level.name}", score).apply()
+        }
+    }
+
+    fun examCount(level: JlptLevel): Int = prefs.getInt("exam_count_${level.name}", 0)
+
+    fun incrementExams(level: JlptLevel) {
+        prefs.edit().putInt("exam_count_${level.name}", examCount(level) + 1).apply()
+        markStudiedToday()
+    }
+
     fun learnedKana(): Set<String> =
         prefs.getStringSet("learned_kana", emptySet()) ?: emptySet()
 
