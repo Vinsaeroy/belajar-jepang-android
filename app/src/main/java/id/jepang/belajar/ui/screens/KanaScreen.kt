@@ -21,6 +21,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +49,11 @@ import id.jepang.belajar.data.katakanaN
 import id.jepang.belajar.data.katakanaYouonRows
 import id.jepang.belajar.data.specialKanaList
 import id.jepang.belajar.data.youonRowLabels
+import id.jepang.belajar.ui.theme.SakuraBody
+import id.jepang.belajar.ui.theme.SakuraCaption
+import id.jepang.belajar.ui.theme.SakuraLabel
+import id.jepang.belajar.ui.theme.SakuraPetalRow
+import id.jepang.belajar.ui.theme.SakuraSectionTitle
 import java.util.Locale
 
 /**
@@ -95,7 +101,14 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
     val learnedCount = allKana.count { learned.contains(it.kana) }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Kana") })
+        TopAppBar(
+            title = { Text("Kana") },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        )
+        SakuraPetalRow()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -106,10 +119,9 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 Button(onClick = onBack) { Text("Kembali") }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text(
+            SakuraCaption(
                 "Ketuk huruf untuk mendengar pelafalannya (Text-to-Speech Jepang). " +
-                    "Lalu tekan \"Tandai hafal\" untuk menandai huruf yang sudah dihafal.",
-                fontSize = 13.sp
+                    "Lalu tekan \"Tandai hafal\" untuk menandai huruf yang sudah dihafal."
             )
             if (!ttsReady) {
                 Text(
@@ -118,7 +130,7 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Text("Hafal: $learnedCount / ${allKana.size}", fontWeight = FontWeight.Bold)
+            SakuraLabel("Hafal: $learnedCount / ${allKana.size}")
             selected?.let { k ->
                 Text("Dipilih: ${k.kana} — ${k.romaji}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 val isLearned = learned.contains(k.kana)
@@ -134,7 +146,7 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 FilterChip(selected = !isHiragana, onClick = { isHiragana = false }, label = { Text("Katakana") })
             }
 
-            Text("Tabel Gojuuon", fontWeight = FontWeight.Bold, fontSize = 19.sp, modifier = Modifier.padding(vertical = 8.dp))
+            SakuraSectionTitle("Tabel Gojuuon")
             GojuonTable(
                 rows = gojuonRows,
                 labels = hiraganaGojuonRowLabels,
@@ -151,7 +163,7 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 Spacer(modifier = Modifier.weight(1f))
             }
 
-            Text("Dakuten", fontWeight = FontWeight.Bold, fontSize = 19.sp, modifier = Modifier.padding(vertical = 8.dp))
+            SakuraSectionTitle("Dakuten")
             GojuonTable(
                 rows = dakutenRows,
                 labels = dakutenRowLabels,
@@ -159,8 +171,8 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 onSpeak = ::speak
             )
 
-            Text("Youon", fontWeight = FontWeight.Bold, fontSize = 19.sp, modifier = Modifier.padding(vertical = 8.dp))
-            Text("Bunyi gabungan: kolom ya / yu / yo (kolom i dan e kosong).", fontSize = 13.sp)
+            SakuraSectionTitle("Youon")
+            SakuraCaption("Bunyi gabungan: kolom ya / yu / yo (kolom i dan e kosong).")
             GojuonTable(
                 rows = youonRows,
                 labels = youonRowLabels,
@@ -168,14 +180,14 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 onSpeak = ::speak
             )
 
-            Text("Kana Khusus", fontWeight = FontWeight.Bold, fontSize = 19.sp, modifier = Modifier.padding(vertical = 8.dp))
-            Text("Bukan bagian tabel gojuuon — ditampilkan terpisah agar tidak menyesatkan.", fontSize = 13.sp)
+            SakuraSectionTitle("Kana Khusus")
+            SakuraCaption("Bukan bagian tabel gojuuon — ditampilkan terpisah agar tidak menyesatkan.")
             for (special in specialKanaList) {
                 Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text("${special.kana} — ${special.name}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text(special.explanation, fontSize = 13.sp)
-                        Text("Contoh: ${special.example} (${special.exampleReading})", fontSize = 13.sp)
+                        SakuraBody(special.explanation)
+                        SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
                         Button(onClick = {
                             if (ttsReady) {
                                 try {
@@ -187,24 +199,24 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                     }
                 }
             }
-            Text("Huruf yang Mirip", fontWeight = FontWeight.Bold, fontSize = 19.sp, modifier = Modifier.padding(vertical = 8.dp))
-            Text("Huruf-huruf ini sering tertukar — perhatikan goresan dan bunyinya, jangan hafal bentuknya saja.", fontSize = 13.sp)
+            SakuraSectionTitle("Huruf yang Mirip")
+            SakuraCaption("Huruf-huruf ini sering tertukar — perhatikan goresan dan bunyinya, jangan hafal bentuknya saja.")
             Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text("シ (shi) vs ツ (tsu)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text("Perhatikan arah goresan — シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.", fontSize = 13.sp)
+                    SakuraBody("Perhatikan arah goresan — シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.")
                 }
             }
             Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text("ソ (so) vs ン (n)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text("ソ punya dua goresan, ン hanya satu goresan.", fontSize = 13.sp)
+                    SakuraBody("ソ punya dua goresan, ン hanya satu goresan.")
                 }
             }
             Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Column(modifier = Modifier.padding(12.dp)) {
                     Text("Yang sering tertukar pemula", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text("さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.", fontSize = 13.sp)
+                    SakuraBody("さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.")
                 }
             }
             Spacer(modifier = Modifier.height(20.dp))

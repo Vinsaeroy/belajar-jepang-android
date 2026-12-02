@@ -1,5 +1,6 @@
 package id.jepang.belajar.ui.screens
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,12 +10,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +31,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.grammarForLevel
+import id.jepang.belajar.ui.theme.SakuraBody
+import id.jepang.belajar.ui.theme.SakuraCaption
+import id.jepang.belajar.ui.theme.SakuraLabel
+import id.jepang.belajar.ui.theme.SakuraPetalRow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,28 +42,39 @@ fun GrammarScreen(onBack: () -> Unit) {
     var level by remember { mutableStateOf(JlptLevel.N5) }
     val list = grammarForLevel(level)
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Tata Bahasa") })
+        TopAppBar(
+            title = { Text("Tata Bahasa") },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        )
+        SakuraPetalRow()
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Row {
                 Button(onClick = onBack) { Text("Kembali") }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Materi inti terseleksi: 10 pola per level, 50 pola total.", fontSize = 13.sp)
-            Row {
+            SakuraCaption("Materi inti terseleksi: 10 pola per level, 50 pola total.")
+            // Chip level bisa digeser horizontal agar tidak terpotong di layar sempit.
+            Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                 for (lv in JlptLevel.values()) {
                     FilterChip(selected = level == lv, onClick = { level = lv }, label = { Text(lv.name) }, modifier = Modifier.padding(end = 4.dp))
                 }
             }
-            Text("${list.size} pola — level ${level.name}", fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 6.dp))
+            SakuraLabel("${list.size} pola — level ${level.name}", modifier = Modifier.padding(vertical = 6.dp))
         }
         LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             items(list) { g ->
-                Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(g.pattern, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text(g.meaning, fontSize = 15.sp)
-                        Text("Contoh: ${g.exampleJa}", fontSize = 13.sp)
-                        Text(g.exampleId, fontSize = 13.sp)
+                        SakuraBody("Contoh: ${g.exampleJa}")
+                        SakuraBody(g.exampleId)
                     }
                 }
             }

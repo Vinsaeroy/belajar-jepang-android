@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Card
@@ -30,6 +31,11 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.jlptTargets
 import id.jepang.belajar.data.scopeNote
+import id.jepang.belajar.ui.theme.SakuraBody
+import id.jepang.belajar.ui.theme.SakuraCaption
+import id.jepang.belajar.ui.theme.SakuraLabelRow
+import id.jepang.belajar.ui.theme.SakuraPetalRow
+import id.jepang.belajar.ui.theme.SakuraSectionTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,31 +59,32 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Spacer(modifier = Modifier.height(8.dp))
         Text("Bisa Ke Jepang", fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+        SakuraPetalRow()
         Spacer(modifier = Modifier.height(12.dp))
         Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("Streak belajar: $streak hari", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Text("Total kuis selesai: $totalQuizzes")
-                Text("Ketuk menu di bawah untuk mulai belajar hari ini.")
+                SakuraBody("Ketuk menu di bawah untuk mulai belajar hari ini.")
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Text("Progres kuis per level (skor terbaik / 10)", fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(6.dp))
+        SakuraSectionTitle("Progres kuis per level (skor terbaik / 10)")
         for (level in JlptLevel.values()) {
             val best = store.bestScore(level)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(level.name)
-                Text("$best / 10")
-            }
-            LinearProgressIndicator(progress = { best / 10f }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+            SakuraLabelRow(level.name, "$best / 10")
+            LinearProgressIndicator(
+                progress = { best / 10f },
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.primaryContainer
+            )
         }
-        Spacer(modifier = Modifier.height(8.dp))
-        Text("Riwayat latihan per level", fontWeight = FontWeight.Bold)
+        SakuraSectionTitle("Riwayat latihan per level")
         for (level in JlptLevel.values()) {
             val count = store.practiceCount(level)
             val total = store.practiceTotalAnswered(level)
-            Text("${level.name}: $count sesi latihan • $total soal dijawab", fontSize = 13.sp)
+            SakuraCaption("${level.name}: $count sesi latihan • $total soal dijawab")
         }
         Spacer(modifier = Modifier.height(12.dp))
         // Menu as plain rows inside the scrollable column. The previous
@@ -88,10 +95,15 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         for (row in menu.chunked(2)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for ((title, desc, route) in row) {
-                    Card(onClick = { store.markStudiedToday(); onNavigate(route) }, modifier = Modifier.weight(1f)) {
+                    Card(
+                        onClick = { store.markStudiedToday(); onNavigate(route) },
+                        modifier = Modifier.weight(1f),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                            Text(desc, fontSize = 13.sp)
+                            Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.primary)
+                            SakuraCaption(desc)
                         }
                     }
                 }
@@ -101,13 +113,16 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
-        Card(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        ) {
             Column(modifier = Modifier.padding(12.dp)) {
-                Text("Tentang isi aplikasi", fontWeight = FontWeight.Bold)
-                Text(scopeNote, fontSize = 13.sp)
+                SakuraSectionTitle("Tentang isi aplikasi")
+                SakuraBody(scopeNote)
                 Spacer(modifier = Modifier.height(6.dp))
                 for (level in JlptLevel.values()) {
-                    Text(jlptTargets[level] ?: "", fontSize = 12.sp)
+                    SakuraCaption(jlptTargets[level] ?: "")
                 }
             }
         }

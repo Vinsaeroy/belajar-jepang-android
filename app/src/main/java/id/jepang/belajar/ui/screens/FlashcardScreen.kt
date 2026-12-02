@@ -1,5 +1,6 @@
 package id.jepang.belajar.ui.screens
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -16,6 +19,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +35,9 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.hiraganaBasic
 import id.jepang.belajar.data.vocabForLevel
+import id.jepang.belajar.ui.theme.SakuraCaption
+import id.jepang.belajar.ui.theme.SakuraLabel
+import id.jepang.belajar.ui.theme.SakuraPetalRow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,25 +53,38 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
     val safeIndex = index.coerceIn(0, maxOf(0, total - 1))
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("Flashcard") })
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        TopAppBar(
+            title = { Text("Flashcard") },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        )
+        SakuraPetalRow()
+        // Seluruh isi bisa di-scroll: kartu 240dp + tombol bisa meluap di layar kecil / landscape.
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp)
+        ) {
             Row {
                 Button(onClick = onBack) { Text("Kembali") }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Ketuk kartu untuk membaliknya.", fontSize = 13.sp)
+            SakuraCaption("Ketuk kartu untuk membaliknya.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = mode == "Kana", onClick = { mode = "Kana"; index = 0; flipped = false }, label = { Text("Kana") })
                 FilterChip(selected = mode == "Kosakata", onClick = { mode = "Kosakata"; index = 0; flipped = false }, label = { Text("Kosakata") })
             }
             if (mode == "Kosakata") {
-                Row {
+                Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                     for (lv in JlptLevel.values()) {
                         FilterChip(selected = level == lv, onClick = { level = lv; index = 0; flipped = false }, label = { Text(lv.name) }, modifier = Modifier.padding(end = 4.dp))
                     }
                 }
             }
-            Text("Kartu ${safeIndex + 1} / $total", fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 8.dp))
+            SakuraLabel("Kartu ${safeIndex + 1} / $total", modifier = Modifier.padding(vertical = 8.dp))
             Card(
                 onClick = { flipped = !flipped },
                 modifier = Modifier.fillMaxWidth().height(240.dp),
@@ -75,7 +95,7 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                         val k = kanaDeck[safeIndex]
                         if (!flipped) {
                             Text(k.kana, fontSize = 72.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                            Text("Ketuk untuk melihat romaji", fontSize = 13.sp)
+                            SakuraCaption("Ketuk untuk melihat romaji", textAlign = TextAlign.Center)
                         } else {
                             Text(k.romaji, fontSize = 40.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                             Text(k.kana, fontSize = 24.sp)
@@ -85,7 +105,7 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                         if (!flipped) {
                             Text(v.japanese, fontSize = 56.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                             Text(v.reading, fontSize = 20.sp, textAlign = TextAlign.Center)
-                            Text("Ketuk untuk melihat arti", fontSize = 13.sp)
+                            SakuraCaption("Ketuk untuk melihat arti", textAlign = TextAlign.Center)
                         } else {
                             Text(v.meaning, fontSize = 32.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                             Text("${v.romaji} — ${v.exampleJa}", fontSize = 15.sp, textAlign = TextAlign.Center)
