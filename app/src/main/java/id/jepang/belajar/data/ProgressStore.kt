@@ -57,6 +57,28 @@ class ProgressStore(context: Context) {
         }
     }
 
+    // --- Target SSW & skor ujian SSW (mode Ujian SSW, 8 bidang) ---
+    fun sswTargetField(): String = prefs.getString("ssw_target_field", "") ?: ""
+
+    fun saveSswTargetField(fieldId: String) {
+        prefs.edit().putString("ssw_target_field", fieldId).apply()
+    }
+
+    fun bestSswScore(fieldId: String): Int = prefs.getInt("ssw_best_$fieldId", 0)
+
+    fun saveBestSswScore(fieldId: String, score: Int) {
+        if (score > bestSswScore(fieldId)) {
+            prefs.edit().putInt("ssw_best_$fieldId", score).apply()
+        }
+    }
+
+    fun sswCount(fieldId: String): Int = prefs.getInt("ssw_count_$fieldId", 0)
+
+    fun incrementSswExams(fieldId: String) {
+        prefs.edit().putInt("ssw_count_$fieldId", sswCount(fieldId) + 1).apply()
+        markStudiedToday()
+    }
+
     fun examCount(level: JlptLevel): Int = prefs.getInt("exam_count_${level.name}", 0)
 
     fun incrementExams(level: JlptLevel) {
