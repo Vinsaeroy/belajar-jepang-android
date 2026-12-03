@@ -248,7 +248,10 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         else -> MaterialTheme.colorScheme.surface
                     }
                     Card(
-                        onClick = { selected = i },
+                        // Jawaban TERKUNCI begitu dipilih: ketukan berikutnya
+                        // diabaikan, jadi jawaban tidak bisa diganti setelah
+                        // feedback Benar/Salah tampil.
+                        onClick = { if (selected == null) selected = i },
                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                         colors = CardDefaults.cardColors(containerColor = bg)
                     ) {
@@ -273,7 +276,7 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 ) {
                     Text(if (qIndex + 1 >= questions.size) "Lihat Hasil" else "Soal Berikutnya")
                 }
-                SakuraCaption("Soal yang belum dijawab saat waktu habis dihitung salah. Jawaban bisa diganti sebelum menekan tombol lanjut.")
+                SakuraCaption("Soal yang belum dijawab saat waktu habis dihitung salah. Jawaban terkunci begitu dipilih — tidak bisa diganti.")
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }

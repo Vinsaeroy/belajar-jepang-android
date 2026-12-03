@@ -51,6 +51,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         Triple("Tata Bahasa", "100 pola N5–N1", "grammar"),
         Triple("Kuis", "10 soal per level", "quiz"),
         Triple("Ujian", "Simulasi ujian N5–N1", "exam"),
+        Triple("Ujian JFT-Basic", "Simulasi JFT-Basic 48 soal, 60 menit", "jft_exam"),
         Triple("Ujian SSW", "Simulasi ujian SSW 8 bidang", "ssw_exam"),
         Triple("Flashcard", "Kartu hafalan", "flashcards")
     )
@@ -118,6 +119,11 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
                             modifier = Modifier.weight(1f)
                         ) { Text("Kuis N4") }
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(
+                        onClick = { store.markStudiedToday(); onNavigate("jft_exam") },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Latihan JFT-Basic") }
                 }
             }
         }
