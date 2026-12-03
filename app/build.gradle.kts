@@ -12,11 +12,29 @@ android {
         applicationId = "id.jepang.belajar"
         minSdk = 24
         targetSdk = 34
-        versionCode = 11
-        versionName = "1.10"
+        versionCode = 12
+        versionName = "1.11"
+    }
+
+    // Kunci tanda tangan TETAP: semua build (di GitHub Actions mana pun)
+    // memakai keystore yang sama (app/debug.keystore, kredensial debug
+    // standar "android") supaya update APK baru bisa dipasang menimpa
+    // versi lama tanpa bentrok tanda tangan. Sebelum ini tiap runner
+    // memakai debug keystore buatannya sendiri sehingga update sering
+    // ditolak Android ("signatures do not match").
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
         }
