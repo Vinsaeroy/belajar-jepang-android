@@ -65,11 +65,11 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
             SakuraPetalRow()
             Image(
                 painter = painterResource(id = R.drawable.logo),
-                contentDescription = "Logo Bisa Ke Jepang",
+                contentDescription = "Logo Otodidak Bisa",
                 modifier = Modifier.size(96.dp)
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Bisa Ke Jepang", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            Text("Otodidak Bisa", fontSize = 28.sp, fontWeight = FontWeight.Bold)
             Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(12.dp))
             Button(
