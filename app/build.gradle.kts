@@ -9,11 +9,20 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "id.jepang.belajar"
+        // applicationId BARU (v1.12): id.bisakejepang — supaya APK ini
+        // terpasang sebagai aplikasi terpisah dan bisa di-install TANPA
+        // menghapus aplikasi lama (id.jepang.belajar). Android menolak
+        // update menimpa kalau tanda tangan beda, sedangkan kunci lama
+        // sudah hilang bersama runner GitHub; dengan ID paket berbeda,
+        // tidak ada lagi bentrok tanda tangan. Konsekuensi: progres
+        // (streak, skor ujian) di aplikasi lama TIDAK pindah ke yang
+        // baru — aplikasi baru mulai dari nol. namespace tetap
+        // id.jepang.belajar (hanya identitas internal kode).
+        applicationId = "id.bisakejepang"
         minSdk = 24
         targetSdk = 34
-        versionCode = 12
-        versionName = "1.11"
+        versionCode = 13
+        versionName = "1.12"
     }
 
     // Kunci tanda tangan TETAP: semua build (di GitHub Actions mana pun)
