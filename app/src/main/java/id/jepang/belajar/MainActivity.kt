@@ -22,7 +22,6 @@ import id.jepang.belajar.ui.screens.QuizScreen
 import id.jepang.belajar.ui.screens.SswExamScreen
 import id.jepang.belajar.ui.screens.VocabScreen
 import id.jepang.belajar.ui.theme.BelajarJepangTheme
-import id.jepang.belajar.ui.theme.SakuraFallingPetals
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,12 +31,9 @@ class MainActivity : ComponentActivity() {
             BelajarJepangTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val nav = rememberNavController()
-                    // Kelopak sakura jatuh HANYA sebagai latar belakang:
-                    // digambar pertama (paling bawah) di dalam Box ini, di
-                    // belakang NavHost — tidak pernah menutupi teks, kartu,
-                    // atau tombol, dan tidak menangkap sentuhan.
+                    // Efek kelopak sakura jatuh dihapus atas permintaan
+                    // pengguna — layar tanpa partikel bergerak.
                     Box(modifier = Modifier.fillMaxSize()) {
-                        SakuraFallingPetals()
                         NavHost(
                             navController = nav,
                             startDestination = "home",
