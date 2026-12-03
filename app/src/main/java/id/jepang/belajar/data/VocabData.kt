@@ -35,7 +35,7 @@ fun vocabForLevel(level: JlptLevel): List<Vocab> = when (level) {
     JlptLevel.N1 -> vocabN1
 }
 
-val vocabN5 = listOf(N5
+val vocabN5 = listOf(
     Vocab("私", "わたし", "watashi", "saya", "私は学生です。", "Saya adalah pelajar.", VocabTheme.KELUARGA),
     Vocab("あなた", "あなた", "anata", "kamu / Anda", "あなたは先生ですか。", "Apakah kamu guru?", VocabTheme.KELUARGA),
     Vocab("学生", "がくせい", "gakusei", "pelajar / mahasiswa", "彼は学生です。", "Dia adalah pelajar.", VocabTheme.SEKOLAH_KERJA),
@@ -288,7 +288,7 @@ val vocabN5 = listOf(N5
     Vocab("おととい", "おととい", "ototoi", "kemarin dulu", "おととい来ました。", "Dia datang kemarin dulu.", VocabTheme.WAKTU),
 )
 
-val vocabN4 = listOf(N4
+val vocabN4 = listOf(
     Vocab("会う", "あう", "au", "bertemu", "友達に会います。", "Saya bertemu teman.", VocabTheme.KELUARGA),
     Vocab("天気", "てんき", "tenki", "cuaca", "今日の天気はいいです。", "Cuaca hari ini bagus.", VocabTheme.ALAM),
     Vocab("雨", "あめ", "ame", "hujan", "雨が降っています。", "Hujan sedang turun.", VocabTheme.ALAM),
@@ -541,7 +541,7 @@ val vocabN4 = listOf(N4
     Vocab("まいにち", "まいにち", "mainichi", "setiap hari", "まいにち勉強します。", "Saya belajar setiap hari.", VocabTheme.WAKTU),
 )
 
-val vocabN3 = listOf(N3
+val vocabN3 = listOf(
     Vocab("経験", "けいけん", "keiken", "pengalaman", "いい経験をしました。", "Saya mendapat pengalaman bagus.", VocabTheme.SEKOLAH_KERJA),
     Vocab("原因", "げんいん", "genin", "penyebab", "原因を調べます。", "Saya menyelidiki penyebabnya.", VocabTheme.LAINNYA),
     Vocab("結果", "けっか", "kekka", "hasil", "結果は良かったです。", "Hasilnya bagus.", VocabTheme.LAINNYA),
@@ -794,7 +794,7 @@ val vocabN3 = listOf(N3
     Vocab("らいねん", "らいねん", "rainen", "tahun depan", "らいねん行きます。", "Saya pergi tahun depan.", VocabTheme.WAKTU),
 )
 
-val vocabN2 = listOf(N2
+val vocabN2 = listOf(
     Vocab("実施", "じっし", "jisshi", "pelaksanaan", "計画を実施します。", "Saya melaksanakan rencana.", VocabTheme.SEKOLAH_KERJA),
     Vocab("検討", "けんとう", "kentou", "pertimbangan / kajian", "検討します。", "Saya akan mempertimbangkannya.", VocabTheme.LAINNYA),
     Vocab("提案", "ていあん", "teian", "usulan", "提案を出します。", "Saya mengajukan usulan.", VocabTheme.SEKOLAH_KERJA),
@@ -1047,7 +1047,7 @@ val vocabN2 = listOf(N2
     Vocab("どうじ", "どうじ", "douji", "bersamaan", "どうじに始まります。", "Dimulai bersamaan.", VocabTheme.WAKTU),
 )
 
-val vocabN1 = listOf(N1
+val vocabN1 = listOf(
     Vocab("曖昧", "あいまい", "aimai", "ambigu / tidak jelas", "曖昧な答えです。", "Jawaban yang ambigu.", VocabTheme.LAINNYA),
     Vocab("顕著", "けんちょ", "kencho", "nyata / mencolok", "顕著な変化です。", "Perubahan yang nyata.", VocabTheme.LAINNYA),
     Vocab("懸念", "けねん", "kenen", "kekhawatiran", "懸念があります。", "Ada kekhawatiran.", VocabTheme.LAINNYA),
