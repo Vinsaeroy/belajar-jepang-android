@@ -256,7 +256,7 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         else -> MaterialTheme.colorScheme.surface
                     }
                     Card(
-                        onClick = if (locked) null else ({ selected = i }),
+                        onClick = { if (!locked) selected = i },
                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                         colors = CardDefaults.cardColors(containerColor = bg)
                     ) {
