@@ -81,6 +81,22 @@ class ProgressStore(context: Context) {
 
     fun examCount(level: JlptLevel): Int = prefs.getInt("exam_count_${level.name}", 0)
 
+    // --- Skor ujian JFT-Basic (simulasi, skala 10-250) ---
+    fun bestJftScore(): Int = prefs.getInt("jft_best_score", 0)
+
+    fun saveBestJftScore(score: Int) {
+        if (score > bestJftScore()) {
+            prefs.edit().putInt("jft_best_score", score).apply()
+        }
+    }
+
+    fun jftCount(): Int = prefs.getInt("jft_count", 0)
+
+    fun incrementJftExams() {
+        prefs.edit().putInt("jft_count", jftCount() + 1).apply()
+        markStudiedToday()
+    }
+
     fun incrementExams(level: JlptLevel) {
         prefs.edit().putInt("exam_count_${level.name}", examCount(level) + 1).apply()
         markStudiedToday()
