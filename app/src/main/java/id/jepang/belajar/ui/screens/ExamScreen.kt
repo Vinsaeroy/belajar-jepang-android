@@ -41,6 +41,7 @@ import id.jepang.belajar.data.PracticeQuestion
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.QuestionCategory
 import id.jepang.belajar.data.examFormat
+import id.jepang.belajar.data.examTypeCounts
 import id.jepang.belajar.data.scoreExam
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
@@ -72,7 +73,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
     var selected by remember { mutableStateOf<Int?>(null) }
     var timeLeft by remember { mutableStateOf(0) }
     var results by remember { mutableStateOf<List<Pair<ExamScoringSection, Boolean>>>(emptyList()) }
-    var review by remember { mutableStateOf<List<Pair<PracticeQuestion, Int>>>(emptyList()) }
+    var review by remember { mutableStateOf<List<Triple<PracticeQuestion, Int, String>>>(emptyList()) }
     var examScore by remember { mutableStateOf<ExamScore?>(null) }
     var saved by remember { mutableStateOf(false) }
     var ttsReady by remember { mutableStateOf(false) }
@@ -90,7 +91,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
         for (i in fromIndex until block.items.size) {
             val item = block.items[i]
             results = results + (item.scoringSection to false)
-            review = review + (item.question to -1)
+            review = review + Triple(item.question, -1, item.examType)
         }
     }
 
@@ -131,7 +132,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
         val item = block.items[qIndex]
         val sel = selected
         results = results + (item.scoringSection to (sel != null && sel == item.question.correctIndex))
-        review = review + (item.question to (sel ?: -1))
+        review = review + Triple(item.question, sel ?: -1, item.examType)
         if (qIndex + 1 >= block.items.size) {
             advanceBlock(currentAnswered = true)
         } else {
@@ -212,11 +213,22 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraCaption("Minimum bagian $label: $min / ${previewFormat.sectionMax[label]}")
                 }
                 Spacer(modifier = Modifier.height(8.dp))
+                SakuraSectionTitle("Tipe soal yang diujikan (kisi-kisi resmi JLPT)")
+                SakuraCaption("Setiap tipe resmi di level ini terwakili minimal 1 soal.")
+                for ((type, count) in examTypeCounts(previewFormat)) {
+                    SakuraLabelRow(type, "$count soal")
+                }
+                Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Penting — baca dulu")
                 SakuraInfoRow(
                     "Ini SIMULASI, bukan ujian resmi JLPT. Semua soal adalah " +
                         "\"Latihan gaya JLPT\" yang dibuat untuk aplikasi ini — " +
                         "bukan soal ujian asli JLPT dan bukan soal contoh resmi."
+                )
+                SakuraInfoRow(
+                    "Soal disusun mengikuti kisi-kisi resmi JLPT (tipe soal per level, " +
+                        "lihat daftar tipe di atas). Semua soal dibuat sendiri untuk " +
+                        "aplikasi ini — bukan soal ujian asli dan bukan soal contoh resmi."
                 )
                 SakuraInfoRow(
                     "Ujian asli berisi lebih banyak soal (mis. N5 ±91 soal). " +
@@ -272,6 +284,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraCaption("Latihan gaya JLPT — bukan soal ujian asli.")
                     Spacer(modifier = Modifier.height(8.dp))
                     SakuraLabel("Soal ${qIndex + 1} / ${block.items.size} — ${level.name}")
+                    if (item.examType.isNotEmpty()) SakuraCaption("Tipe soal: ${item.examType}")
                     if (q.category == QuestionCategory.MENDENGARKAN) {
                         Button(
                             onClick = {
@@ -383,12 +396,13 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     Spacer(modifier = Modifier.height(12.dp))
                     SakuraSectionTitle("Pembahasan")
                     SakuraCaption("Semua soal di bawah ini adalah latihan gaya JLPT, bukan soal ujian asli.")
-                    for ((answeredQ, sel) in review) {
+                    for ((answeredQ, sel, qType) in review) {
                         Card(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
+                                if (qType.isNotEmpty()) SakuraCaption("Tipe soal: $qType")
                                 Text(
                                     when {
                                         sel < 0 -> "Tidak dijawab"
