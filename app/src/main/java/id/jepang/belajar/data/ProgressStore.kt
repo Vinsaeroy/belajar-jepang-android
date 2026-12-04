@@ -134,4 +134,11 @@ class ProgressStore(context: Context) {
             .apply()
         markStudiedToday()
     }
+
+    // --- Mode tampilan (terang / gelap / ikuti sistem) ---
+    fun themeMode(): String = prefs.getString("theme_mode", "system") ?: "system"
+
+    fun saveThemeMode(mode: String) {
+        prefs.edit().putString("theme_mode", mode).apply()
+    }
 }
