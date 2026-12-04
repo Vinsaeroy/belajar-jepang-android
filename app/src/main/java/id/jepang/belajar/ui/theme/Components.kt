@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -14,12 +15,21 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +39,91 @@ import androidx.compose.ui.unit.sp
  * konsisten dan tidak polos: sudut membulat, bayangan lembut, teks tebal,
  * dan warna status yang jelas. Bukan komponen bawaan mentah lagi.
  */
+
+/** Tombol "‹ Kembali" yang konsisten di semua layar (bukan Button mentah). */
+@Composable
+fun AppBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    AppOutlinedButton(text = "‹ Kembali", onClick = onBack, modifier = modifier)
+}
+
+/**
+ * Bilah atas layar: judul tebal 18sp di atas latar primaryContainer.
+ * Pola yang sama di semua layar, supaya tidak ada TopAppBar mentah.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppTopBar(title: String) {
+    TopAppBar(
+        title = { Text(title, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    )
+}
+
+/**
+ * Chip pilihan (level, tema, mode): sudut membulat, label tebal, warna
+ * tema — terpilih = primaryContainer, belum = surface. Bukan FilterChip mentah.
+ */
+@Composable
+fun AppChip(
+    selected: Boolean,
+    onClick: () -> Unit,
+    label: String,
+    modifier: Modifier = Modifier
+) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label, fontWeight = FontWeight.Bold) },
+        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.surface,
+            labelColor = MaterialTheme.colorScheme.onSurface
+        )
+    )
+}
+
+/**
+ * Kolom pencarian: sudut 14dp, garis tepi warna tema. Bukan OutlinedTextField mentah.
+ */
+@Composable
+fun AppSearchField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        singleLine = true,
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
+            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surface
+        )
+    )
+}
+
+/** Bilah progres: 8dp, sudut membulat, warna tema (bukan LinearProgressIndicator mentah). */
+@Composable
+fun AppProgressBar(progress: () -> Float, modifier: Modifier = Modifier) {
+    LinearProgressIndicator(
+        progress = progress,
+        modifier = modifier.height(8.dp).clip(RoundedCornerShape(8.dp)),
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = MaterialTheme.colorScheme.primaryContainer
+    )
+}
 
 /** Tombol utama (aksi primer): biru, sudut 14dp, bayangan, teks tebal. */
 @Composable
