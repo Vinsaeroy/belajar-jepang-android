@@ -29,7 +29,6 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.hiraganaBasic
 import id.jepang.belajar.data.vocabForLevel
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppTopBar
@@ -60,8 +59,6 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
         ) {
-            AppBackButton(onBack = onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Ketuk kartu untuk membaliknya.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AppChip(selected = mode == "Kana", onClick = {  mode = "Kana"; index = 0; flipped = false  }, label = "Kana")

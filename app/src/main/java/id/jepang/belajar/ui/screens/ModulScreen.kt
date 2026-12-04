@@ -62,8 +62,6 @@ fun ModulScreen(onBack: () -> Unit) {
 private fun ModulList(onBack: () -> Unit, onSelect: (Modul) -> Unit) {
     Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Spacer(modifier = Modifier.height(12.dp))
-        AppOutlinedButton(text = "Kembali", onClick = onBack)
-        Spacer(modifier = Modifier.height(8.dp))
         SakuraCaption("8 modul rangkuman belajar (by JEO FUCX): dari hiragana dan katakana sampai pola kalimat, golongan kata kerja, ungkapan sehari-hari, kosakata, kanji, dan bentuk waktu.")
         Spacer(modifier = Modifier.height(8.dp))
         LazyColumn(modifier = Modifier.fillMaxSize()) {

@@ -1,6 +1,5 @@
 package id.jepang.belajar.ui.screens
 
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppProgressBar
@@ -177,8 +176,6 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
-                AppBackButton(onBack = onBack)
-                Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Pilih level ujian")
                 Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                     for (lv in JlptLevel.values()) {

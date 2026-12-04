@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.sp
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.VocabTheme
 import id.jepang.belajar.data.vocabForLevel
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppSearchField
@@ -51,8 +50,6 @@ fun VocabScreen(onBack: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         AppTopBar("Kosakata")
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            AppBackButton(onBack = onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Materi inti terseleksi: 1.250 kata inti N5–N1, dikelompokkan per tema.")
             // Chip level bisa digeser horizontal agar tidak terpotong di layar sempit.
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {

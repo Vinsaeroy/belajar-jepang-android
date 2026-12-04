@@ -1,6 +1,5 @@
 package id.jepang.belajar.ui.screens
 
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppProgressBar
 import id.jepang.belajar.ui.theme.AppTopBar
@@ -124,8 +123,6 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
-                AppBackButton(onBack = onBack)
-                Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Pilih bidang SSW")
                 SakuraBody("Syarat bahasa SSW 1 untuk semua bidang: JLPT N4 atau JFT-Basic A2.")
                 if (targetId.isNotEmpty()) {

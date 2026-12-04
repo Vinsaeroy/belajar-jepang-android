@@ -43,7 +43,6 @@ import id.jepang.belajar.data.katakanaN
 import id.jepang.belajar.data.katakanaYouonRows
 import id.jepang.belajar.data.specialKanaList
 import id.jepang.belajar.data.youonRowLabels
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppTopBar
@@ -108,8 +107,6 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
         ) {
-            AppBackButton(onBack = onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption(
                 "Ketuk huruf untuk mendengar pelafalannya (Text-to-Speech Jepang). " +
                     "Lalu tekan \"Tandai hafal\" untuk menandai huruf yang sudah dihafal."

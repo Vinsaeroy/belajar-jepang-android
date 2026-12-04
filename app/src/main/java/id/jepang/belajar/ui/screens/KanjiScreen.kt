@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.kanjiForLevel
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppTopBar
@@ -42,8 +41,6 @@ fun KanjiScreen(onBack: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         AppTopBar("Kanji")
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            AppBackButton(onBack = onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Materi inti terseleksi: 40 kanji per level, 200 kanji total.")
             // Chip level bisa digeser horizontal agar tidak terpotong di layar sempit.
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {

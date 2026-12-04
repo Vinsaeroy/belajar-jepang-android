@@ -1,6 +1,5 @@
 package id.jepang.belajar.ui.screens
 
-import id.jepang.belajar.ui.theme.AppBackButton
 import id.jepang.belajar.ui.theme.AppCard
 import id.jepang.belajar.ui.theme.AppChip
 import id.jepang.belajar.ui.theme.AppTopBar
@@ -141,8 +140,6 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         AppTopBar("Kuis & Latihan")
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            AppBackButton(onBack = onBack)
-            Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Bank soal asli gaya JLPT: 30 soal per level (150+ total).")
             SakuraCaption("Kuis: 10 soal acak + timer 10 menit. Latihan: per kategori, tanpa timer, penjelasan langsung.")
             // Baris chip bisa digeser horizontal agar tidak terpotong di layar sempit.
