@@ -36,10 +36,8 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.hiraganaBasic
 import id.jepang.belajar.data.vocabForLevel
-import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
-import id.jepang.belajar.ui.theme.SakuraPetalRow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,7 +60,6 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         )
-        SakuraPetalRow()
         // Seluruh isi bisa di-scroll: kartu 240dp + tombol bisa meluap di layar kecil / landscape.
         Column(
             modifier = Modifier
@@ -93,8 +90,6 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
             ) {
                 Column(modifier = Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    SakuraBlossom(modifier = Modifier.size(28.dp))
-                    Spacer(modifier = Modifier.height(8.dp))
                     if (mode == "Kana") {
                         val k = kanaDeck[safeIndex]
                         if (!flipped) {
@@ -126,7 +121,6 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
             Button(onClick = { index = (0 until total).random(); flipped = false }, modifier = Modifier.fillMaxWidth()) { Text("Acak") }
             Spacer(modifier = Modifier.height(8.dp))
-            SakuraPetalRow()
         }
     }
 }

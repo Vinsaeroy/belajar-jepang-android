@@ -45,7 +45,6 @@ import id.jepang.belajar.data.questionsForLevel
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
-import id.jepang.belajar.ui.theme.SakuraPetalRow
 import kotlinx.coroutines.delay
 import java.util.Locale
 
@@ -146,7 +145,6 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         )
-        SakuraPetalRow()
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Row {
                 Button(onClick = onBack) { Text("Kembali") }

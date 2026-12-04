@@ -33,11 +33,9 @@ import androidx.compose.ui.unit.sp
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.VocabTheme
 import id.jepang.belajar.data.vocabForLevel
-import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
-import id.jepang.belajar.ui.theme.SakuraPetalRow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,7 +57,6 @@ fun VocabScreen(onBack: () -> Unit) {
                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         )
-        SakuraPetalRow()
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             Row {
                 Button(onClick = onBack) { Text("Kembali") }
@@ -101,11 +98,7 @@ fun VocabScreen(onBack: () -> Unit) {
                 // untuk dibaca, jadi tidak boleh tampil seperti tombol yang
                 // bisa diketuk (sebelumnya Card tanpa onClick).
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    SakuraBlossom(
-                        modifier = Modifier.size(20.dp).padding(top = 4.dp),
-                        petalColor = MaterialTheme.colorScheme.primary
-                    )
-                    Column(modifier = Modifier.weight(1f).padding(start = 10.dp)) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text("${v.japanese}  ${v.reading}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text("${v.romaji} — ${v.meaning}", fontSize = 15.sp)
                         SakuraCaption("Tema: ${v.theme.label}")

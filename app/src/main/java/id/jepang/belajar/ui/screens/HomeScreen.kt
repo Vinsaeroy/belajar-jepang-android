@@ -20,6 +20,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -32,16 +33,19 @@ import id.jepang.belajar.R
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.sswFields
-import id.jepang.belajar.ui.theme.SakuraBlossom
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabelRow
-import id.jepang.belajar.ui.theme.SakuraPetalRow
 import id.jepang.belajar.ui.theme.SakuraSectionTitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
+fun HomeScreen(
+    store: ProgressStore,
+    themeMode: String = "system",
+    onThemeModeChange: (String) -> Unit = {},
+    onNavigate: (String) -> Unit
+) {
     val streak = remember { store.streak() }
     val totalQuizzes = remember { store.totalQuizzes() }
     val menu = listOf(
@@ -60,9 +64,8 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
     val levelsWithBest = JlptLevel.values().filter { store.bestScore(it) > 0 }
     val levelsWithPractice = JlptLevel.values().filter { store.practiceCount(it) > 0 }
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        // Header: logo + judul di tengah, dengan bunga sakura — bukan teks polos.
+        // Header: logo + judul di tengah.
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            SakuraPetalRow()
             Image(
                 painter = painterResource(id = R.drawable.logo),
                 contentDescription = "Logo Otodidak Bisa",
@@ -137,8 +140,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SakuraBlossom(modifier = Modifier.size(40.dp))
-                Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+                Column(modifier = Modifier.weight(1f)) {
                     if (streak > 0 || totalQuizzes > 0) {
                         Text("Streak belajar: $streak hari", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Text("Total kuis selesai: $totalQuizzes")
@@ -200,8 +202,7 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
                             modifier = Modifier.fillMaxWidth().padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SakuraBlossom(modifier = Modifier.size(28.dp))
-                            Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(title, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.primary)
                                 SakuraCaption(desc)
                             }
@@ -218,7 +219,18 @@ fun HomeScreen(store: ProgressStore, onNavigate: (String) -> Unit) {
         // Kartu "Tentang isi aplikasi" + daftar target JLPT (N1 ~10.000 kata
         // dst.) DIHAPUS: itu disclaimer, bukan materi belajar, dan kartunya
         // tampil seperti tombol tapi tidak bisa diketuk.
-        SakuraPetalRow()
+        // Pilihan mode tampilan: Terang / Gelap / Ikuti sistem.
+        SakuraSectionTitle("Mode tampilan")
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for ((mode, label) in listOf("light" to "Terang", "dark" to "Gelap", "system" to "Sistem")) {
+                if (mode == themeMode) {
+                    Button(onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f)) { Text(label) }
+                } else {
+                    OutlinedButton(onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f)) { Text(label) }
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             "Selamat belajar! Sedikit demi sedikit, setiap hari.",
             fontSize = 14.sp,

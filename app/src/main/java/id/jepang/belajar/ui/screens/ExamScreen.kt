@@ -48,7 +48,6 @@ import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraInfoRow
 import id.jepang.belajar.ui.theme.SakuraLabel
 import id.jepang.belajar.ui.theme.SakuraLabelRow
-import id.jepang.belajar.ui.theme.SakuraPetalRow
 import id.jepang.belajar.ui.theme.SakuraSectionTitle
 import kotlinx.coroutines.delay
 import java.util.Locale
@@ -174,7 +173,6 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
             )
         )
-        SakuraPetalRow()
 
         if (phase == 0) {
             Column(
