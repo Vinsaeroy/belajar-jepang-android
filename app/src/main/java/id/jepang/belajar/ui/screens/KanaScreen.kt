@@ -13,15 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -49,6 +43,10 @@ import id.jepang.belajar.data.katakanaN
 import id.jepang.belajar.data.katakanaYouonRows
 import id.jepang.belajar.data.specialKanaList
 import id.jepang.belajar.data.youonRowLabels
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppChip
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.AppButton
 import id.jepang.belajar.ui.theme.AppOutlinedButton
 import id.jepang.belajar.ui.theme.SakuraBody
@@ -103,22 +101,14 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
     val learnedCount = allKana.count { learned.contains(it.kana) }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Kana") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Kana")
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
         ) {
-            Row {
-                Button(onClick = onBack) { Text("Kembali") }
-            }
+            AppBackButton(onBack = onBack)
             Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption(
                 "Ketuk huruf untuk mendengar pelafalannya (Text-to-Speech Jepang). " +
@@ -144,8 +134,8 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = isHiragana, onClick = { isHiragana = true }, label = { Text("Hiragana") })
-                FilterChip(selected = !isHiragana, onClick = { isHiragana = false }, label = { Text("Katakana") })
+                AppChip(selected = isHiragana, onClick = {  isHiragana = true  }, label = "Hiragana")
+                AppChip(selected = !isHiragana, onClick = {  isHiragana = false  }, label = "Katakana")
             }
 
             SakuraSectionTitle("Tabel Gojuuon")
@@ -185,33 +175,45 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
             SakuraSectionTitle("Kana Khusus")
             SakuraCaption("Bukan bagian tabel gojuuon — ditampilkan terpisah agar tidak menyesatkan.")
             for (special in specialKanaList) {
-                // Bukan Card: bagian ini hanya teks penjelasan, jadi tidak
-                // boleh tampil seperti tombol. Tombolnya yang asli — dan
-                // tombol itu dimatikan (abu-abu) kalau TTS belum siap,
-                // supaya ketukan tidak diam-diam tidak berbuat apa-apa.
-                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    Text("${special.kana} — ${special.name}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                    SakuraBody(special.explanation)
-                    SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
-                    Spacer(modifier = Modifier.height(6.dp))
-                    AppOutlinedButton(
-                        text = if (ttsReady) "Dengarkan contoh" else "Audio belum siap",
-                        enabled = ttsReady,
-                        onClick = {
-                            try {
-                                tts.language = Locale.JAPANESE
-                                tts.speak(special.speakText, TextToSpeech.QUEUE_FLUSH, null, "special")
-                            } catch (_: Exception) { }
-                        }
-                    )
+                // Kartu baca-saja lewat AppCard (tanpa onClick): bagian ini
+                // hanya teks penjelasan. Tombol di dalamnya dimatikan
+                // (abu-abu) kalau TTS belum siap, supaya ketukan tidak
+                // diam-diam tidak berbuat apa-apa.
+                AppCard(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text("${special.kana} — ${special.name}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        SakuraBody(special.explanation)
+                        SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
+                        Spacer(modifier = Modifier.height(6.dp))
+                        AppOutlinedButton(
+                            text = if (ttsReady) "Dengarkan contoh" else "Audio belum siap",
+                            enabled = ttsReady,
+                            onClick = {
+                                try {
+                                    tts.language = Locale.JAPANESE
+                                    tts.speak(special.speakText, TextToSpeech.QUEUE_FLUSH, null, "special")
+                                } catch (_: Exception) { }
+                            }
+                        )
+                    }
                 }
             }
             SakuraSectionTitle("Huruf yang Mirip")
             SakuraCaption("Huruf-huruf ini sering tertukar — perhatikan goresan dan bunyinya, jangan hafal bentuknya saja.")
-            // Bukan Card: ini hanya teks panduan, bukan tombol.
-            SakuraInfoRow("シ (shi) vs ツ (tsu) — perhatikan arah goresan: シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.")
-            SakuraInfoRow("ソ (so) vs ン (n) — ソ punya dua goresan, ン hanya satu goresan.")
-            SakuraInfoRow("Yang sering tertukar pemula — さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.")
+            // Kartu panduan baca-saja lewat AppCard (tanpa onClick).
+            AppCard(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    SakuraInfoRow("シ (shi) vs ツ (tsu) — perhatikan arah goresan: シ goresannya mengarah ke bawah-kiri, ツ lebih tegak / ke bawah-kanan. Jangan hafal bentuknya saja, hafal bunyinya.")
+                    SakuraInfoRow("ソ (so) vs ン (n) — ソ punya dua goresan, ン hanya satu goresan.")
+                    SakuraInfoRow("Yang sering tertukar pemula — さ (sa) vs ち (chi) di hiragana, dan ク (ku) vs ケ (ke) di katakana.")
+                }
+            }
             Spacer(modifier = Modifier.height(20.dp))
         }
     }
@@ -263,13 +265,11 @@ private fun GojuonTable(
 
 @Composable
 private fun KanaCell(kana: Kana, learned: Boolean, onSpeak: (Kana) -> Unit, modifier: Modifier = Modifier) {
-    Card(
+    AppCard(
         onClick = { onSpeak(kana) },
-        modifier = modifier.padding(2.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (learned) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surface
-        )
+        containerColor = if (learned) MaterialTheme.colorScheme.primaryContainer
+        else MaterialTheme.colorScheme.surface,
+        modifier = modifier.padding(2.dp)
     ) {
         Box(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = 2.dp), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {

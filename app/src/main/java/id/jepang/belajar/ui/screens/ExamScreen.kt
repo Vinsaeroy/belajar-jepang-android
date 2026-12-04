@@ -1,5 +1,10 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppChip
+import id.jepang.belajar.ui.theme.AppProgressBar
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.AppAnswerOption
 import id.jepang.belajar.ui.theme.AppButton
 import id.jepang.belajar.ui.theme.AppOutlinedButton
@@ -15,16 +20,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -170,13 +168,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Ujian — Simulasi JLPT") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Ujian — Simulasi JLPT")
 
         if (phase == 0) {
             Column(
@@ -185,19 +177,12 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
-                Row {
-                    Button(onClick = onBack) { Text("Kembali") }
-                }
+                AppBackButton(onBack = onBack)
                 Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Pilih level ujian")
                 Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                     for (lv in JlptLevel.values()) {
-                        FilterChip(
-                            selected = level == lv,
-                            onClick = { level = lv },
-                            label = { Text(lv.name) },
-                            modifier = Modifier.padding(end = 4.dp)
-                        )
+                        AppChip(selected = level == lv, onClick = {  level = lv  }, label = lv.name, modifier = Modifier.padding(end = 4.dp))
                     }
                 }
                 val best = store.bestExamScore(level)
@@ -276,12 +261,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    LinearProgressIndicator(
-                        progress = { (qIndex + 1).toFloat() / block.items.size },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.primaryContainer
-                    )
+                    AppProgressBar(progress = { (qIndex + 1).toFloat() / block.items.size }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                     SakuraCaption("Latihan gaya JLPT — bukan soal ujian asli.")
                     Spacer(modifier = Modifier.height(8.dp))
                     SakuraLabel("Soal ${qIndex + 1} / ${block.items.size} — ${level.name}")
@@ -376,12 +356,7 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         val min = score.sectionMin[label] ?: 0
                         val ok = value >= min
                         SakuraLabelRow(label, "$value / $max (min. $min) ${if (ok) "✓" else "✗"}")
-                        LinearProgressIndicator(
-                            progress = { value.toFloat() / max },
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.primaryContainer
-                        )
+                        AppProgressBar(progress = { value.toFloat() / max }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row {
@@ -393,9 +368,9 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraSectionTitle("Pembahasan")
                     SakuraCaption("Semua soal di bawah ini adalah latihan gaya JLPT, bukan soal ujian asli.")
                     for ((answeredQ, sel, qType) in review) {
-                        Card(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                        AppCard(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 if (qType.isNotEmpty()) SakuraCaption("Tipe soal: $qType")

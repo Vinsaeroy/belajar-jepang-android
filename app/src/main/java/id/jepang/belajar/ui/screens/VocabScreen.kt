@@ -12,15 +12,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +27,11 @@ import androidx.compose.ui.unit.sp
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.VocabTheme
 import id.jepang.belajar.data.vocabForLevel
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppChip
+import id.jepang.belajar.ui.theme.AppSearchField
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
@@ -50,36 +49,28 @@ fun VocabScreen(onBack: () -> Unit) {
             v.romaji.contains(query.lowercase()) || v.meaning.contains(query))
     }
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Kosakata") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Kosakata")
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            Row {
-                Button(onClick = onBack) { Text("Kembali") }
-            }
+            AppBackButton(onBack = onBack)
             Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Materi inti terseleksi: 1.250 kata inti N5–N1, dikelompokkan per tema.")
             // Chip level bisa digeser horizontal agar tidak terpotong di layar sempit.
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                 for (lv in JlptLevel.values()) {
-                    FilterChip(selected = level == lv, onClick = { level = lv }, label = { Text(lv.name) }, modifier = Modifier.padding(end = 4.dp))
+                    AppChip(selected = level == lv, onClick = {  level = lv  }, label = lv.name, modifier = Modifier.padding(end = 4.dp))
                 }
             }
             // Chip tema, juga bisa digeser horizontal. "Semua" = tanpa filter tema.
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                FilterChip(selected = theme == null, onClick = { theme = null }, label = { Text("Semua") }, modifier = Modifier.padding(end = 4.dp))
+                AppChip(selected = theme == null, onClick = {  theme = null  }, label = "Semua", modifier = Modifier.padding(end = 4.dp))
                 for (th in VocabTheme.values()) {
-                    FilterChip(selected = theme == th, onClick = { theme = th }, label = { Text(th.label) }, modifier = Modifier.padding(end = 4.dp))
+                    AppChip(selected = theme == th, onClick = {  theme = th  }, label = th.label, modifier = Modifier.padding(end = 4.dp))
                 }
             }
-            OutlinedTextField(
+            AppSearchField(
                 value = query,
                 onValueChange = { query = it },
-                label = { Text("Cari kata / arti") },
+                label = "Cari kata / arti",
                 modifier = Modifier.fillMaxWidth()
             )
             val themeText = if (theme == null) "" else " — tema ${theme!!.label}"
@@ -94,11 +85,13 @@ fun VocabScreen(onBack: () -> Unit) {
                 }
             }
             items(shown) { v ->
-                // Baris daftar biasa, BUKAN Card: entri kosakata ini hanya
-                // untuk dibaca, jadi tidak boleh tampil seperti tombol yang
-                // bisa diketuk (sebelumnya Card tanpa onClick).
-                Row(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    Column(modifier = Modifier.weight(1f)) {
+                // Kartu daftar baca-saja lewat AppCard (tanpa onClick):
+                // entri kosakata hanya untuk dibaca, bukan tombol.
+                AppCard(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
                         Text("${v.japanese}  ${v.reading}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                         Text("${v.romaji} — ${v.meaning}", fontSize = 15.sp)
                         SakuraCaption("Tema: ${v.theme.label}")
@@ -106,7 +99,6 @@ fun VocabScreen(onBack: () -> Unit) {
                         SakuraBody(v.exampleId)
                     }
                 }
-                HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
             }
         }
     }

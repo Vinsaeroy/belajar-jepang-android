@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppProgressBar
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.AppAnswerOption
 import id.jepang.belajar.ui.theme.AppButton
 import id.jepang.belajar.ui.theme.AppOutlinedButton
@@ -14,16 +18,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -130,13 +127,7 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Ujian JFT-Basic — Simulasi") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Ujian JFT-Basic — Simulasi")
 
         if (phase == 0) {
             Column(
@@ -145,9 +136,7 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
-                Row {
-                    Button(onClick = onBack) { Text("Kembali") }
-                }
+                AppBackButton(onBack = onBack)
                 Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Ujian JFT-Basic — Simulasi")
                 SakuraBody(
@@ -216,12 +205,7 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
-                LinearProgressIndicator(
-                    progress = { (qIndex + 1).toFloat() / questions.size },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.primaryContainer
-                )
+                AppProgressBar(progress = { (qIndex + 1).toFloat() / questions.size }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                 SakuraCaption("Simulasi JFT-Basic — bukan soal ujian resmi.")
                 Spacer(modifier = Modifier.height(8.dp))
                 SakuraLabel("Soal ${qIndex + 1} / ${questions.size} • ${q.typeLabel}")
@@ -328,9 +312,9 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 SakuraSectionTitle("Pembahasan")
                 SakuraCaption("Semua soal di bawah ini adalah simulasi JFT-Basic, bukan soal ujian resmi.")
                 for ((answeredQ, sel) in review) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    AppCard(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(

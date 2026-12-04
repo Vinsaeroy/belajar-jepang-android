@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppChip
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.AppAnswerOption
 import id.jepang.belajar.ui.theme.AppButton
 import id.jepang.belajar.ui.theme.AppOutlinedButton
@@ -18,16 +22,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -142,36 +139,28 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Kuis & Latihan") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Kuis & Latihan")
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-            Row {
-                Button(onClick = onBack) { Text("Kembali") }
-            }
+            AppBackButton(onBack = onBack)
             Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Bank soal asli gaya JLPT: 30 soal per level (150+ total).")
             SakuraCaption("Kuis: 10 soal acak + timer 10 menit. Latihan: per kategori, tanpa timer, penjelasan langsung.")
             // Baris chip bisa digeser horizontal agar tidak terpotong di layar sempit.
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                FilterChip(selected = mode == "Kuis", onClick = { mode = "Kuis"; questions = null; finished = false }, label = { Text("Mode Kuis") })
-                FilterChip(selected = mode == "Latihan", onClick = { mode = "Latihan"; questions = null; finished = false }, label = { Text("Mode Latihan") }, modifier = Modifier.padding(start = 8.dp))
+                AppChip(selected = mode == "Kuis", onClick = {  mode = "Kuis"; questions = null; finished = false  }, label = "Mode Kuis")
+                AppChip(selected = mode == "Latihan", onClick = {  mode = "Latihan"; questions = null; finished = false  }, label = "Mode Latihan", modifier = Modifier.padding(start = 8.dp))
             }
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                 for (lv in JlptLevel.values()) {
-                    FilterChip(selected = level == lv, onClick = { level = lv; questions = null; finished = false }, label = { Text(lv.name) }, modifier = Modifier.padding(end = 4.dp))
+                    AppChip(selected = level == lv, onClick = {  level = lv; questions = null; finished = false  }, label = lv.name, modifier = Modifier.padding(end = 4.dp))
                 }
             }
             if (mode == "Latihan") {
                 SakuraLabel("Kategori latihan:")
                 Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                    FilterChip(selected = category == null, onClick = { category = null }, label = { Text("Semua") }, modifier = Modifier.padding(end = 4.dp))
+                    AppChip(selected = category == null, onClick = {  category = null  }, label = "Semua", modifier = Modifier.padding(end = 4.dp))
                     for (cat in QuestionCategory.values()) {
-                        FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(categoryLabel(cat)) }, modifier = Modifier.padding(end = 4.dp))
+                        AppChip(selected = category == cat, onClick = {  category = cat  }, label = categoryLabel(cat), modifier = Modifier.padding(end = 4.dp))
                     }
                 }
                 SakuraCaption("Latihan ${level.name}: ${store.practiceCount(level)} sesi selesai.")
@@ -259,14 +248,19 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraLabel("Pembahasan:")
                 }
                 items(answers) { (q, sel) ->
-                    // Pembahasan hanya untuk dibaca — baris biasa, bukan Card.
-                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                        Text(q.question, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-                        SakuraBody("Jawabanmu: ${q.options[sel]}")
-                        SakuraBody("Jawaban benar: ${q.options[q.correctIndex]}")
-                        SakuraBody(q.explanation)
+                    // Pembahasan hanya untuk dibaca — kartu baca-saja
+                    // lewat AppCard (tanpa onClick), bukan baris polos.
+                    AppCard(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text(q.question, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            SakuraBody("Jawabanmu: ${q.options[sel]}")
+                            SakuraBody("Jawaban benar: ${q.options[q.correctIndex]}")
+                            SakuraBody(q.explanation)
+                        }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.primaryContainer)
                 }
             }
         }

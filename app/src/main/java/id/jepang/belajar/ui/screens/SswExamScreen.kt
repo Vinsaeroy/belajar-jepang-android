@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppProgressBar
+import id.jepang.belajar.ui.theme.AppTopBar
 import id.jepang.belajar.ui.theme.AppAnswerOption
 import id.jepang.belajar.ui.theme.AppButton
 import id.jepang.belajar.ui.theme.AppOutlinedButton
@@ -13,16 +17,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -118,13 +115,7 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Ujian SSW — Simulasi") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Ujian SSW — Simulasi")
 
         if (phase == 0) {
             Column(
@@ -133,9 +124,7 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
             ) {
-                Row {
-                    Button(onClick = onBack) { Text("Kembali") }
-                }
+                AppBackButton(onBack = onBack)
                 Spacer(modifier = Modifier.height(8.dp))
                 SakuraSectionTitle("Pilih bidang SSW")
                 SakuraBody("Syarat bahasa SSW 1 untuk semua bidang: JLPT N4 atau JFT-Basic A2.")
@@ -147,13 +136,11 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 for (f in sswFields) {
                     val isSelected = f.id == field.id
                     val isTarget = f.id == targetId
-                    Card(
+                    AppCard(
                         onClick = { field = f },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                            else MaterialTheme.colorScheme.surfaceVariant
-                        )
+                        containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                        else MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
@@ -226,12 +213,7 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.primary
                 )
-                LinearProgressIndicator(
-                    progress = { (qIndex + 1).toFloat() / questions.size },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.primaryContainer
-                )
+                AppProgressBar(progress = { (qIndex + 1).toFloat() / questions.size }, modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                 SakuraCaption("Latihan gaya SSW — bukan soal ujian resmi.")
                 Spacer(modifier = Modifier.height(8.dp))
                 val q = questions[qIndex]
@@ -304,9 +286,9 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 SakuraSectionTitle("Pembahasan")
                 SakuraCaption("Semua soal di bawah ini adalah latihan gaya SSW, bukan soal ujian resmi.")
                 for ((answeredQ, sel) in review) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    AppCard(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(

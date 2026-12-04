@@ -12,15 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +29,12 @@ import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.hiraganaBasic
 import id.jepang.belajar.data.vocabForLevel
+import id.jepang.belajar.ui.theme.AppBackButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppChip
+import id.jepang.belajar.ui.theme.AppTopBar
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabel
 
@@ -53,13 +52,7 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
     val safeIndex = index.coerceIn(0, maxOf(0, total - 1))
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Flashcard") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-            )
-        )
+        AppTopBar("Flashcard")
         // Seluruh isi bisa di-scroll: kartu 240dp + tombol bisa meluap di layar kecil / landscape.
         Column(
             modifier = Modifier
@@ -67,27 +60,24 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp)
         ) {
-            Row {
-                Button(onClick = onBack) { Text("Kembali") }
-            }
+            AppBackButton(onBack = onBack)
             Spacer(modifier = Modifier.height(8.dp))
             SakuraCaption("Ketuk kartu untuk membaliknya.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = mode == "Kana", onClick = { mode = "Kana"; index = 0; flipped = false }, label = { Text("Kana") })
-                FilterChip(selected = mode == "Kosakata", onClick = { mode = "Kosakata"; index = 0; flipped = false }, label = { Text("Kosakata") })
+                AppChip(selected = mode == "Kana", onClick = {  mode = "Kana"; index = 0; flipped = false  }, label = "Kana")
+                AppChip(selected = mode == "Kosakata", onClick = {  mode = "Kosakata"; index = 0; flipped = false  }, label = "Kosakata")
             }
             if (mode == "Kosakata") {
                 Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                     for (lv in JlptLevel.values()) {
-                        FilterChip(selected = level == lv, onClick = { level = lv; index = 0; flipped = false }, label = { Text(lv.name) }, modifier = Modifier.padding(end = 4.dp))
+                        AppChip(selected = level == lv, onClick = {  level = lv; index = 0; flipped = false  }, label = lv.name, modifier = Modifier.padding(end = 4.dp))
                     }
                 }
             }
             SakuraLabel("Kartu ${safeIndex + 1} / $total", modifier = Modifier.padding(vertical = 8.dp))
-            Card(
+            AppCard(
                 onClick = { flipped = !flipped },
-                modifier = Modifier.fillMaxWidth().height(240.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                modifier = Modifier.fillMaxWidth().height(240.dp)
             ) {
                 Column(modifier = Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     if (mode == "Kana") {
@@ -115,11 +105,11 @@ fun FlashcardScreen(store: ProgressStore, onBack: () -> Unit) {
             }
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Button(onClick = { index = if (safeIndex > 0) safeIndex - 1 else total - 1; flipped = false }, modifier = Modifier.weight(1f)) { Text("Sebelumnya") }
-                Button(onClick = { index = if (safeIndex + 1 < total) safeIndex + 1 else 0; flipped = false; store.markStudiedToday() }, modifier = Modifier.weight(1f)) { Text("Berikutnya") }
+                AppOutlinedButton(text = "Sebelumnya", onClick = { index = if (safeIndex > 0) safeIndex - 1 else total - 1; flipped = false }, modifier = Modifier.weight(1f))
+                AppButton(text = "Berikutnya", onClick = { index = if (safeIndex + 1 < total) safeIndex + 1 else 0; flipped = false; store.markStudiedToday() }, modifier = Modifier.weight(1f))
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { index = (0 until total).random(); flipped = false }, modifier = Modifier.fillMaxWidth()) { Text("Acak") }
+            AppOutlinedButton(text = "Acak", onClick = { index = (0 until total).random(); flipped = false }, modifier = Modifier.fillMaxWidth())
             Spacer(modifier = Modifier.height(8.dp))
         }
     }
