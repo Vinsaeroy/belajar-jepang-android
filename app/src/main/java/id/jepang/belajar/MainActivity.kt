@@ -3,9 +3,14 @@ package id.jepang.belajar
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -28,7 +33,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val store = ProgressStore(applicationContext)
         setContent {
-            BelajarJepangTheme {
+            // Mode tampilan tersimpan (terang / gelap / sistem), bisa diubah
+            // dari beranda. "system" mengikuti pengaturan HP.
+            var themeMode by remember { mutableStateOf(store.themeMode()) }
+            val darkTheme = when (themeMode) {
+                "light" -> false
+                "dark" -> true
+                else -> isSystemInDarkTheme()
+            }
+            BelajarJepangTheme(darkTheme = darkTheme) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val nav = rememberNavController()
                     // Efek kelopak sakura jatuh dihapus atas permintaan
@@ -39,7 +52,17 @@ class MainActivity : ComponentActivity() {
                             startDestination = "home",
                             modifier = Modifier.fillMaxSize()
                         ) {
-                            composable("home") { HomeScreen(store = store, onNavigate = { nav.navigate(it) }) }
+                            composable("home") {
+                                HomeScreen(
+                                    store = store,
+                                    themeMode = themeMode,
+                                    onThemeModeChange = { mode ->
+                                        store.saveThemeMode(mode)
+                                        themeMode = mode
+                                    },
+                                    onNavigate = { nav.navigate(it) }
+                                )
+                            }
                             composable("kana") { KanaScreen(store = store, onBack = { nav.popBackStack() }) }
                             composable("vocab") { VocabScreen(onBack = { nav.popBackStack() }) }
                             composable("kanji") { KanjiScreen(onBack = { nav.popBackStack() }) }
