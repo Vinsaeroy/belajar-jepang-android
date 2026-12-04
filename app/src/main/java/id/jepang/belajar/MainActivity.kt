@@ -6,11 +6,14 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,6 +30,7 @@ import id.jepang.belajar.ui.screens.QuizScreen
 import id.jepang.belajar.ui.screens.SswExamScreen
 import id.jepang.belajar.ui.screens.VocabScreen
 import id.jepang.belajar.ui.theme.BelajarJepangTheme
+import id.jepang.belajar.ui.theme.MaxContentWidth
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,10 +48,15 @@ class MainActivity : ComponentActivity() {
             BelajarJepangTheme(darkTheme = darkTheme) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val nav = rememberNavController()
-                    // Efek kelopak sakura jatuh dihapus atas permintaan
-                    // pengguna — layar tanpa partikel bergerak.
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        NavHost(
+                    // Layout responsif: di layar lebar (tablet) konten
+                    // dibatasi lebarnya dan diletakkan di tengah, supaya
+                    // tidak melebar penuh. Di HP tidak ada perubahan.
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.TopCenter
+                    ) {
+                        Box(modifier = Modifier.fillMaxWidth().widthIn(max = MaxContentWidth)) {
+                            NavHost(
                             navController = nav,
                             startDestination = "home",
                             modifier = Modifier.fillMaxSize()
@@ -72,6 +81,7 @@ class MainActivity : ComponentActivity() {
                             composable("jft_exam") { JftExamScreen(store = store, onBack = { nav.popBackStack() }) }
                             composable("ssw_exam") { SswExamScreen(store = store, onBack = { nav.popBackStack() }) }
                             composable("flashcards") { FlashcardScreen(store = store, onBack = { nav.popBackStack() }) }
+                        }
                         }
                     }
                 }
