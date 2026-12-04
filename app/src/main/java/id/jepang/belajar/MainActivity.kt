@@ -26,6 +26,7 @@ import id.jepang.belajar.ui.screens.HomeScreen
 import id.jepang.belajar.ui.screens.JftExamScreen
 import id.jepang.belajar.ui.screens.KanaScreen
 import id.jepang.belajar.ui.screens.KanjiScreen
+import id.jepang.belajar.ui.screens.ModulScreen
 import id.jepang.belajar.ui.screens.QuizScreen
 import id.jepang.belajar.ui.screens.SswExamScreen
 import id.jepang.belajar.ui.screens.VocabScreen
@@ -76,6 +77,7 @@ class MainActivity : ComponentActivity() {
                             composable("vocab") { VocabScreen(onBack = { nav.popBackStack() }) }
                             composable("kanji") { KanjiScreen(onBack = { nav.popBackStack() }) }
                             composable("grammar") { GrammarScreen(onBack = { nav.popBackStack() }) }
+                            composable("modul") { ModulScreen(onBack = { nav.popBackStack() }) }
                             composable("quiz") { QuizScreen(store = store, onBack = { nav.popBackStack() }) }
                             composable("exam") { ExamScreen(store = store, onBack = { nav.popBackStack() }) }
                             composable("jft_exam") { JftExamScreen(store = store, onBack = { nav.popBackStack() }) }
