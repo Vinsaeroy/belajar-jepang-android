@@ -21,8 +21,8 @@ android {
         applicationId = "id.bisakejepang"
         minSdk = 24
         targetSdk = 34
-        versionCode = 16
-        versionName = "1.15"
+        versionCode = 17
+        versionName = "1.16"
     }
 
     // Kunci tanda tangan TETAP: semua build (di GitHub Actions mana pun)
