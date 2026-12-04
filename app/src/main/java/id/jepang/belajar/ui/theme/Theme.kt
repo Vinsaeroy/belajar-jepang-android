@@ -8,50 +8,47 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 /**
- * Tema Sakura (bunga sakura) — pink lembut, bukan polos.
- * Light: latar pink sangat muda, aksen pink sakura.
- * Dark: plum gelap bernuansa pink, bukan hitam polos.
+ * Tema bersih — bukan lagi pink sakura.
+ * Light: latar putih, aksen biru tenang.
+ * Dark: latar gelap netral, aksen biru muda. Mode gelap bisa dipilih
+ * manual dari beranda (Terang / Gelap / Sistem).
  */
-val SakuraPink = Color(0xFFE85A8A)
-val SakuraDeep = Color(0xFFC7437A)
-val SakuraLight = Color(0xFFF9C6D8)
-val SakuraBlush = Color(0xFFFBDCE9)
-val SakuraBackground = Color(0xFFFFF5F7)
-val SakuraPlum = Color(0xFF3D2430)
-val SakuraPlumDark = Color(0xFF2B1A24)
+val AppBlue = Color(0xFF2563EB)
+val AppBlueLight = Color(0xFFDBEAFE)
+val AppBlueDark = Color(0xFF1E3A8A)
 
 private val LightColors = lightColorScheme(
-    primary = SakuraPink,
+    primary = AppBlue,
     onPrimary = Color.White,
-    primaryContainer = SakuraBlush,
-    onPrimaryContainer = Color(0xFF6B1D3A),
-    secondary = Color(0xFFC76E9B),
+    primaryContainer = AppBlueLight,
+    onPrimaryContainer = AppBlueDark,
+    secondary = Color(0xFF64748B),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFFBE3EE),
-    tertiary = Color(0xFFF2A0BE),
-    background = SakuraBackground,
-    onBackground = SakuraPlum,
+    secondaryContainer = Color(0xFFE2E8F0),
+    tertiary = Color(0xFF3B82F6),
+    background = Color.White,
+    onBackground = Color(0xFF1F2937),
     surface = Color.White,
-    onSurface = SakuraPlum,
-    surfaceVariant = Color(0xFFFDEEF3),
-    onSurfaceVariant = Color(0xFF6B4A5A)
+    onSurface = Color(0xFF1F2937),
+    surfaceVariant = Color(0xFFF1F5F9),
+    onSurfaceVariant = Color(0xFF475569)
 )
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFFF78FB3),
-    onPrimary = Color(0xFF4A1030),
-    primaryContainer = Color(0xFF6E2A4A),
-    onPrimaryContainer = Color(0xFFFFD9E8),
-    secondary = Color(0xFFE8A0C0),
-    onSecondary = Color(0xFF3D1226),
-    secondaryContainer = Color(0xFF4A2C3E),
-    tertiary = Color(0xFFF2A0BE),
-    background = SakuraPlumDark,
-    onBackground = Color(0xFFFFE9F1),
-    surface = Color(0xFF3A2230),
-    onSurface = Color(0xFFFFE9F1),
-    surfaceVariant = Color(0xFF4A2C3E),
-    onSurfaceVariant = Color(0xFFF2C9DA)
+    primary = Color(0xFF60A5FA),
+    onPrimary = Color(0xFF0F172A),
+    primaryContainer = Color(0xFF1E3A8A),
+    onPrimaryContainer = Color(0xFFDBEAFE),
+    secondary = Color(0xFF94A3B8),
+    onSecondary = Color(0xFF0F172A),
+    secondaryContainer = Color(0xFF1E293B),
+    tertiary = Color(0xFF93C5FD),
+    background = Color(0xFF0F172A),
+    onBackground = Color(0xFFF1F5F9),
+    surface = Color(0xFF1E293B),
+    onSurface = Color(0xFFF1F5F9),
+    surfaceVariant = Color(0xFF334155),
+    onSurfaceVariant = Color(0xFFCBD5E1)
 )
 
 @Composable
