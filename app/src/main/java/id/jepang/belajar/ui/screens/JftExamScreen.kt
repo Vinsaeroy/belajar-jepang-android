@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppAnswerOption
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
+
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -188,15 +192,11 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         "bukan audio resmi JFT-Basic."
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(
+                AppButton(
+                    text = "Mulai Ujian JFT-Basic ($JFT_TOTAL_MINUTES menit)",
                     onClick = { startExam() },
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        "Mulai Ujian JFT-Basic ($JFT_TOTAL_MINUTES menit)",
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold
-                    )
-                }
+                )
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -229,7 +229,8 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 // Tombol audio hanya untuk soal menyimak (audioText terisi).
                 val audio = q.audioText
                 if (audio != null) {
-                    OutlinedButton(
+                    AppOutlinedButton(
+                        text = if (ttsReady) "▶ Putar Audio" else "Audio belum siap",
                         onClick = {
                             if (ttsReady) {
                                 tts.language = Locale.JAPANESE
@@ -238,7 +239,7 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         },
                         enabled = ttsReady,
                         modifier = Modifier.fillMaxWidth()
-                    ) { Text(if (ttsReady) "▶ Putar Audio" else "Audio belum siap") }
+                    )
                     if (!ttsReady) SakuraCaption("Audio TTS belum siap di perangkat ini.")
                     Spacer(modifier = Modifier.height(8.dp))
                 }
@@ -247,19 +248,15 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 // — jawaban tidak bisa diganti sampai pindah ke soal berikut.
                 val locked = selected != null
                 for ((i, opt) in q.options.withIndex()) {
-                    val bg = when {
-                        selected == null -> MaterialTheme.colorScheme.surface
-                        i == q.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                        i == selected -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    Card(
-                        onClick = { if (!locked) selected = i },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = bg)
-                    ) {
-                        Text(opt, modifier = Modifier.padding(14.dp), fontSize = 16.sp)
-                    }
+                    // Pilihan jawaban: lencana huruf (A/B/C/D) + warna status.
+                    AppAnswerOption(
+                        letter = ('A' + i).toString(),
+                        text = opt,
+                        isCorrect = i == q.correctIndex,
+                        isSelected = selected == i,
+                        revealed = selected != null,
+                        onClick = { if (!locked) selected = i }
+                    )
                 }
                 selected?.let { sel ->
                     Spacer(modifier = Modifier.height(8.dp))
@@ -273,13 +270,12 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraBody(q.explanation)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(
+                AppButton(
+                    text = if (qIndex + 1 >= questions.size) "Lihat Hasil" else "Soal Berikutnya",
                     onClick = { answerCurrent() },
                     enabled = selected != null,
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(if (qIndex + 1 >= questions.size) "Lihat Hasil" else "Soal Berikutnya")
-                }
+                )
                 SakuraCaption(
                     if (locked) "Jawaban sudah terkunci — tidak bisa diganti. Lanjutkan ke soal berikutnya."
                     else "Pilih satu jawaban. Jawaban terkunci begitu dipilih dan tidak bisa diubah."
@@ -324,9 +320,9 @@ fun JftExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 SakuraCaption("Total ujian JFT-Basic: ${store.jftCount()}x")
                 Spacer(modifier = Modifier.height(8.dp))
                 Row {
-                    Button(onClick = { startExam() }) { Text("Ulangi Ujian") }
+                    AppButton(text = "Ulangi Ujian", onClick = { startExam() })
                     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                    Button(onClick = onBack) { Text("Beranda") }
+                    AppOutlinedButton(text = "Beranda", onClick = onBack)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 SakuraSectionTitle("Pembahasan")

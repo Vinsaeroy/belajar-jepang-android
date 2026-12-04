@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppAnswerOption
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -170,16 +174,15 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                             f.warning?.let { SakuraBody(it) }
                             f.extraNote?.let { SakuraBody(it) }
                             Spacer(modifier = Modifier.height(8.dp))
-                            OutlinedButton(
+                            AppOutlinedButton(
+                                text = if (isTarget) "★ Targetku" else "Jadikan Targetku",
                                 onClick = {
                                     store.saveSswTargetField(f.id)
                                     targetId = f.id
                                     field = f
                                 },
                                 modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Text(if (isTarget) "★ Targetku" else "Jadikan Targetku")
-                            }
+                            )
                         }
                     }
                 }
@@ -200,15 +203,11 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         "seperti ujian asli yang memakai bahasa Jepang."
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(
+                AppButton(
+                    text = "Mulai Ujian SSW ${field.nameId} (${field.minutes} menit)",
                     onClick = { startExam() },
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        "Mulai Ujian SSW ${field.nameId} (${field.minutes} menit)",
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold
-                    )
-                }
+                )
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -239,22 +238,15 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 SakuraLabel("Soal ${qIndex + 1} / ${questions.size}")
                 Text(q.question, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 8.dp))
                 for ((i, opt) in q.options.withIndex()) {
-                    val bg = when {
-                        selected == null -> MaterialTheme.colorScheme.surface
-                        i == q.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                        i == selected -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    Card(
-                        // Jawaban TERKUNCI begitu dipilih: ketukan berikutnya
-                        // diabaikan, jadi jawaban tidak bisa diganti setelah
-                        // feedback Benar/Salah tampil.
-                        onClick = { if (selected == null) selected = i },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = bg)
-                    ) {
-                        Text(opt, modifier = Modifier.padding(14.dp), fontSize = 16.sp)
-                    }
+                    // Pilihan jawaban: lencana huruf (A/B/C/D) + warna status.
+                    AppAnswerOption(
+                        letter = ('A' + i).toString(),
+                        text = opt,
+                        isCorrect = i == q.correctIndex,
+                        isSelected = selected == i,
+                        revealed = selected != null,
+                        onClick = { if (selected == null) selected = i }
+                    )
                 }
                 selected?.let { sel ->
                     Spacer(modifier = Modifier.height(8.dp))
@@ -268,12 +260,11 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraBody(q.explanation)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(
+                AppButton(
+                    text = if (qIndex + 1 >= questions.size) "Lihat Hasil" else "Soal Berikutnya",
                     onClick = { answerCurrent() },
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(if (qIndex + 1 >= questions.size) "Lihat Hasil" else "Soal Berikutnya")
-                }
+                )
                 SakuraCaption("Soal yang belum dijawab saat waktu habis dihitung salah. Jawaban terkunci begitu dipilih — tidak bisa diganti.")
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -305,9 +296,9 @@ fun SswExamScreen(store: ProgressStore, onBack: () -> Unit) {
                 SakuraCaption("Total ujian bidang ini: ${store.sswCount(field.id)}x")
                 Spacer(modifier = Modifier.height(8.dp))
                 Row {
-                    Button(onClick = { startExam() }) { Text("Ulangi Ujian") }
+                    AppButton(text = "Ulangi Ujian", onClick = { startExam() })
                     Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                    Button(onClick = onBack) { Text("Beranda") }
+                    AppOutlinedButton(text = "Beranda", onClick = onBack)
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 SakuraSectionTitle("Pembahasan")

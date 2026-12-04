@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppAnswerOption
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
+
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -176,9 +180,11 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
             }
             if (questions == null) {
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(onClick = { startSession() }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (mode == "Kuis") "Mulai Kuis ${level.name} (10 soal)" else "Mulai Latihan ${level.name}")
-                }
+                AppButton(
+                    text = if (mode == "Kuis") "Mulai Kuis ${level.name} (10 soal)" else "Mulai Latihan ${level.name}",
+                    onClick = { startSession() },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
             if (quizActive && !finished && questions != null) {
                 Text("Sisa waktu: ${formatTime(timeLeft)}", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary)
@@ -198,7 +204,8 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                     // Tombol dimatikan kalau TTS belum siap — sebelumnya
                     // tombol tampak aktif tapi ketukan diam-diam tidak
                     // berbuat apa-apa.
-                    Button(
+                    AppOutlinedButton(
+                        text = if (ttsReady) "▶ Putar Audio" else "Audio belum siap",
                         enabled = ttsReady,
                         onClick = {
                             try {
@@ -206,36 +213,31 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                                 tts.speak(q.audioText ?: "", TextToSpeech.QUEUE_FLUSH, null, "listen")
                             } catch (_: Exception) { }
                         }
-                    ) { Text(if (ttsReady) "▶ Putar Audio" else "Audio belum siap") }
+                    )
                     if (!ttsReady) SakuraCaption("Audio TTS belum siap di perangkat ini.")
                 }
                 Text(q.question, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 8.dp))
                 for ((i, opt) in q.options.withIndex()) {
-                    val bg = when {
-                        selected == null -> MaterialTheme.colorScheme.surface
-                        i == q.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                        i == selected -> MaterialTheme.colorScheme.errorContainer
-                        else -> MaterialTheme.colorScheme.surface
-                    }
-                    Card(
-                        // Pilihan boleh diganti sebelum "Soal Berikutnya":
-                        // sebelumnya, setelah memilih sekali, ketukan pada
-                        // pilihan lain diam-diam tidak merespons.
-                        onClick = { selected = i },
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                        colors = CardDefaults.cardColors(containerColor = bg)
-                    ) {
-                        Text(opt, modifier = Modifier.padding(14.dp), fontSize = 16.sp)
-                    }
+                    // Pilihan jawaban: lencana huruf (A/B/C/D) + warna status.
+                    AppAnswerOption(
+                        letter = ('A' + i).toString(),
+                        text = opt,
+                        isCorrect = i == q.correctIndex,
+                        isSelected = selected == i,
+                        revealed = selected != null,
+                        onClick = { selected = i }
+                    )
                 }
                 selected?.let { sel ->
                     SakuraLabel(if (sel == q.correctIndex) "Benar!" else "Salah. Jawaban benar: ${q.options[q.correctIndex]}")
                     SakuraBody(q.explanation)
                     q.audioText?.let { SakuraBody("Kalimat yang didengar: $it") }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Button(onClick = { answerNext() }, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (index + 1 >= qs.size) "Lihat Hasil" else "Soal Berikutnya")
-                    }
+                    AppButton(
+                        text = if (index + 1 >= qs.size) "Lihat Hasil" else "Soal Berikutnya",
+                        onClick = { answerNext() },
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
@@ -250,8 +252,8 @@ fun QuizScreen(store: ProgressStore, onBack: () -> Unit) {
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        Button(onClick = { startSession() }, modifier = Modifier.weight(1f)) { Text(if (mode == "Kuis") "Ulangi Kuis" else "Ulangi Latihan") }
-                        Button(onClick = onBack, modifier = Modifier.weight(1f)) { Text("Beranda") }
+                        AppButton(text = if (mode == "Kuis") "Ulangi Kuis" else "Ulangi Latihan", onClick = { startSession() }, modifier = Modifier.weight(1f))
+                        AppOutlinedButton(text = "Beranda", onClick = onBack, modifier = Modifier.weight(1f))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     SakuraLabel("Pembahasan:")

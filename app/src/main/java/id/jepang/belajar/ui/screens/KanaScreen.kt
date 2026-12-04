@@ -49,6 +49,8 @@ import id.jepang.belajar.data.katakanaN
 import id.jepang.belajar.data.katakanaYouonRows
 import id.jepang.belajar.data.specialKanaList
 import id.jepang.belajar.data.youonRowLabels
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraInfoRow
@@ -133,12 +135,13 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
             selected?.let { k ->
                 Text("Dipilih: ${k.kana} — ${k.romaji}", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 val isLearned = learned.contains(k.kana)
-                Button(onClick = {
-                    store.toggleKana(k.kana)
-                    learned = store.learnedKana()
-                }) {
-                    Text(if (isLearned) "Batal hafal" else "Tandai hafal")
-                }
+                AppButton(
+                    text = if (isLearned) "Batal hafal" else "Tandai hafal",
+                    onClick = {
+                        store.toggleKana(k.kana)
+                        learned = store.learnedKana()
+                    }
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = isHiragana, onClick = { isHiragana = true }, label = { Text("Hiragana") })
@@ -191,7 +194,8 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraBody(special.explanation)
                     SakuraBody("Contoh: ${special.example} (${special.exampleReading})")
                     Spacer(modifier = Modifier.height(6.dp))
-                    Button(
+                    AppOutlinedButton(
+                        text = if (ttsReady) "Dengarkan contoh" else "Audio belum siap",
                         enabled = ttsReady,
                         onClick = {
                             try {
@@ -199,7 +203,7 @@ fun KanaScreen(store: ProgressStore, onBack: () -> Unit) {
                                 tts.speak(special.speakText, TextToSpeech.QUEUE_FLUSH, null, "special")
                             } catch (_: Exception) { }
                         }
-                    ) { Text(if (ttsReady) "Dengarkan contoh" else "Audio belum siap") }
+                    )
                 }
             }
             SakuraSectionTitle("Huruf yang Mirip")

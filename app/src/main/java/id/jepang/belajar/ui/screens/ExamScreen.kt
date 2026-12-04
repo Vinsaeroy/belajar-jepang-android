@@ -1,5 +1,9 @@
 package id.jepang.belajar.ui.screens
 
+import id.jepang.belajar.ui.theme.AppAnswerOption
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppOutlinedButton
+
 import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -244,12 +248,11 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         "nilai lulus DAN setiap bagian harus mencapai minimum bagiannya."
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Button(
+                AppButton(
+                    text = "Mulai Ujian ${level.name} (${previewFormat.totalMinutes} menit)",
                     onClick = { startExam() },
                     modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Mulai Ujian ${level.name} (${previewFormat.totalMinutes} menit)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
+                )
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
@@ -284,7 +287,8 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     SakuraLabel("Soal ${qIndex + 1} / ${block.items.size} — ${level.name}")
                     if (item.examType.isNotEmpty()) SakuraCaption("Tipe soal: ${item.examType}")
                     if (q.category == QuestionCategory.MENDENGARKAN) {
-                        Button(
+                        AppOutlinedButton(
+                            text = if (ttsReady) "▶ Putar Audio" else "Audio belum siap",
                             onClick = {
                                 if (ttsReady) {
                                     try {
@@ -294,27 +298,20 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                                 }
                             },
                             enabled = ttsReady
-                        ) { Text(if (ttsReady) "▶ Putar Audio" else "Audio belum siap") }
+                        )
                         if (!ttsReady) SakuraCaption("Audio TTS belum siap di perangkat ini.")
                     }
                     Text(q.question, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 8.dp))
                     for ((i, opt) in q.options.withIndex()) {
-                        val bg = when {
-                            selected == null -> MaterialTheme.colorScheme.surface
-                            i == q.correctIndex -> MaterialTheme.colorScheme.primaryContainer
-                            i == selected -> MaterialTheme.colorScheme.errorContainer
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-                        Card(
-                            // Jawaban TERKUNCI begitu dipilih: ketukan berikutnya
-                            // diabaikan, jadi jawaban tidak bisa diganti setelah
-                            // feedback Benar/Salah tampil.
-                            onClick = { if (selected == null) selected = i },
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            colors = CardDefaults.cardColors(containerColor = bg)
-                        ) {
-                            Text(opt, modifier = Modifier.padding(14.dp), fontSize = 16.sp)
-                        }
+                        // Pilihan jawaban: lencana huruf (A/B/C/D) + warna status.
+                        AppAnswerOption(
+                            letter = ('A' + i).toString(),
+                            text = opt,
+                            isCorrect = i == q.correctIndex,
+                            isSelected = selected == i,
+                            revealed = selected != null,
+                            onClick = { if (selected == null) selected = i }
+                        )
                     }
                     // Feedback langsung: ini aplikasi belajar, jadi benar/salah
                     // ditampilkan jelas setelah memilih jawaban, beserta penjelasannya.
@@ -330,16 +327,13 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                         SakuraBody(q.explanation)
                     }
                     Spacer(modifier = Modifier.height(12.dp))
-                    Button(
+                    AppButton(
+                        text = if (qIndex + 1 >= block.items.size) {
+                            if (blockIndex + 1 >= format.blocks.size) "Lihat Hasil" else "Lanjut ke Bagian Berikutnya"
+                        } else "Soal Berikutnya",
                         onClick = { answerCurrent() },
                         modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(
-                            if (qIndex + 1 >= block.items.size) {
-                                if (blockIndex + 1 >= format.blocks.size) "Lihat Hasil" else "Lanjut ke Bagian Berikutnya"
-                            } else "Soal Berikutnya"
-                        )
-                    }
+                    )
                     SakuraCaption("Soal yang belum dijawab saat waktu bagian habis dihitung salah.")
                     SakuraCaption("Jawaban terkunci begitu dipilih — tidak bisa diganti sebelum lanjut.")
                     Spacer(modifier = Modifier.height(16.dp))
@@ -391,9 +385,9 @@ fun ExamScreen(store: ProgressStore, onBack: () -> Unit) {
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Row {
-                        Button(onClick = { startExam() }) { Text("Ulangi Ujian") }
+                        AppButton(text = "Ulangi Ujian", onClick = { startExam() })
                         Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                        Button(onClick = onBack) { Text("Beranda") }
+                        AppOutlinedButton(text = "Beranda", onClick = onBack)
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     SakuraSectionTitle("Pembahasan")

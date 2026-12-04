@@ -2,6 +2,7 @@ package id.jepang.belajar.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,16 +12,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.res.painterResource
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -33,10 +29,14 @@ import id.jepang.belajar.R
 import id.jepang.belajar.data.JlptLevel
 import id.jepang.belajar.data.ProgressStore
 import id.jepang.belajar.data.sswFields
+import id.jepang.belajar.ui.theme.AppButton
+import id.jepang.belajar.ui.theme.AppCard
+import id.jepang.belajar.ui.theme.AppOutlinedButton
 import id.jepang.belajar.ui.theme.SakuraBody
 import id.jepang.belajar.ui.theme.SakuraCaption
 import id.jepang.belajar.ui.theme.SakuraLabelRow
 import id.jepang.belajar.ui.theme.SakuraSectionTitle
+import id.jepang.belajar.ui.theme.WideScreenBreakpoint
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,12 +75,11 @@ fun HomeScreen(
             Text("Otodidak Bisa", fontSize = 28.sp, fontWeight = FontWeight.Bold)
             Text("Dari dasar sampai JLPT N1", fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.height(12.dp))
-            Button(
+            AppButton(
+                text = "Mulai Belajar Hari Ini  ›",
                 onClick = { store.markStudiedToday(); onNavigate("kana") },
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Mulai Belajar Hari Ini  ›", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
+            )
         }
         Spacer(modifier = Modifier.height(12.dp))
         // Kartu streak: SEKARANG BISA DIKETUK — membuka Kuis. Sebelumnya kartu
@@ -89,18 +88,18 @@ fun HomeScreen(
         // Belum ada target -> ajak pilih; sudah ada -> tampilkan target,
         // syarat bahasa (selalu N4 untuk SSW 1), skor terbaik & jumlah ujian.
         val targetField = sswFields.firstOrNull { it.id == store.sswTargetField() }
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+        AppCard(
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
                 if (targetField == null) {
                     Text("Pilih Target SSW-mu", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     SakuraBody("Pilih satu bidang SSW supaya belajar kamu fokus ke bidang itu.")
                     Spacer(modifier = Modifier.height(8.dp))
-                    Button(onClick = { store.markStudiedToday(); onNavigate("ssw_exam") }) {
-                        Text("Pilih Target")
-                    }
+                    AppButton(
+                        text = "Pilih Target",
+                        onClick = { store.markStudiedToday(); onNavigate("ssw_exam") }
+                    )
                 } else {
                     Text("Targetku: SSW ${targetField.nameId}", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     SakuraBody("Syarat bahasa: JLPT N4 / JFT-Basic A2")
@@ -113,28 +112,30 @@ fun HomeScreen(
                     SakuraLabelRow("Ujian sudah diambil", "$countSsw x")
                     Spacer(modifier = Modifier.height(8.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
+                        AppButton(
+                            text = "Latihan Ujian SSW",
                             onClick = { store.markStudiedToday(); onNavigate("ssw_exam") },
                             modifier = Modifier.weight(1f)
-                        ) { Text("Latihan Ujian SSW") }
-                        Button(
+                        )
+                        AppOutlinedButton(
+                            text = "Kuis N4",
                             onClick = { store.markStudiedToday(); onNavigate("quiz") },
                             modifier = Modifier.weight(1f)
-                        ) { Text("Kuis N4") }
+                        )
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Button(
+                    AppButton(
+                        text = "Latihan JFT-Basic",
                         onClick = { store.markStudiedToday(); onNavigate("jft_exam") },
                         modifier = Modifier.fillMaxWidth()
-                    ) { Text("Latihan JFT-Basic") }
+                    )
                 }
             }
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Card(
+        AppCard(
             onClick = { onNavigate("quiz") },
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            modifier = Modifier.fillMaxWidth()
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -159,10 +160,10 @@ fun HomeScreen(
             SakuraSectionTitle("Progres kuis per level (skor terbaik / 10)")
             for (level in levelsWithBest) {
                 val best = store.bestScore(level)
-                Card(
+                AppCard(
                     onClick = { onNavigate("quiz") },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         SakuraLabelRow(level.name, "$best / 10")
@@ -189,14 +190,16 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(12.dp))
         }
         SakuraSectionTitle("Belajar")
-        for (row in menu.chunked(2)) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Grid menu responsif: 2 kolom di HP, 3 kolom di tablet / layar lebar.
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val columns = if (maxWidth >= WideScreenBreakpoint) 3 else 2
+            Column {
+                for (row in menu.chunked(columns)) {
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for ((title, desc, route) in row) {
-                    Card(
+                    AppCard(
                         onClick = { store.markStudiedToday(); onNavigate(route) },
-                        modifier = Modifier.weight(1f),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                        shape = RoundedCornerShape(16.dp)
+                        modifier = Modifier.weight(1f)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -210,11 +213,13 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (row.size == 1) {
-                    Spacer(modifier = Modifier.weight(1f))
+                        repeat(columns - row.size) {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
             }
-            Spacer(modifier = Modifier.height(8.dp))
         }
         // Kartu "Tentang isi aplikasi" + daftar target JLPT (N1 ~10.000 kata
         // dst.) DIHAPUS: itu disclaimer, bukan materi belajar, dan kartunya
@@ -224,9 +229,9 @@ fun HomeScreen(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((mode, label) in listOf("light" to "Terang", "dark" to "Gelap", "system" to "Sistem")) {
                 if (mode == themeMode) {
-                    Button(onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f)) { Text(label) }
+                    AppButton(text = label, onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f))
                 } else {
-                    OutlinedButton(onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f)) { Text(label) }
+                    AppOutlinedButton(text = label, onClick = { onThemeModeChange(mode) }, modifier = Modifier.weight(1f))
                 }
             }
         }
